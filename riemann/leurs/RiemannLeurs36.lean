@@ -46,6 +46,14 @@ theorem un_modulo_diviseur (q n m : ℕ) (hq : 0 < q) (hn : (n : ZMod (18480 * q
   rw [← h2]
   exact Nat.mod_eq_of_lt hm1
 
+/-- Une place en 1 modulo 24 est en 1 modulo 6 et modulo 3. -/
+theorem six_de_vingt_quatre (n : ℕ) (h : n % 24 = 1) : n % 6 = 1 ∧ n % 3 = 1 := by
+  constructor <;> omega
+
+/-- Une place en 1 modulo 3 a pour adresse 1, 4 ou 7. -/
+theorem neuf_de_trois (n : ℕ) (h : n % 3 = 1) : n % 9 = 1 ∨ n % 9 = 4 ∨ n % 9 = 7 := by
+  omega
+
 /-- **Leur classe est le saut de 24.** Toute place de leur classe est sur le rail du 7
 (`6k + 1`), à l'adresse 1 du saut de 24, en 1 modulo 35 et modulo 11, et son adresse sur le
 cadastre est 1, 4 ou 7 : la colonne de droite du pavé 234 / 567 / 891. -/
@@ -55,10 +63,8 @@ theorem leur_classe_est_le_saut_de_24 (q n : ℕ) (hq : 0 < q) (hn : (n : ZMod (
   have h24 := un_modulo_diviseur q n 24 hq hn (by norm_num) (by norm_num)
   have h35 := un_modulo_diviseur q n 35 hq hn (by norm_num) (by norm_num)
   have h11 := un_modulo_diviseur q n 11 hq hn (by norm_num) (by norm_num)
-  clear hn
-  have h6 : n % 6 = 1 := by omega
-  have h3 : n % 3 = 1 := by omega
-  have h9 : n % 9 = 1 ∨ n % 9 = 4 ∨ n % 9 = 7 := by omega
+  have h6 := (six_de_vingt_quatre n h24).1
+  have h9 := neuf_de_trois n (six_de_vingt_quatre n h24).2
   exact ⟨h24, h6, h35, h11, h9⟩
 
 /-- Leur poids est nul hors de leur classe. -/
