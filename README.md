@@ -1,5 +1,58 @@
-# Bastos.ARC · chantiers (privé)
+# Bastos.ARC · Riemann
 
-Filipe Bastos · CC BY 4.0 · https://bastosfilipe.com
+**Filipe Bastos** · ARC, Architecture de la Cohérence Relationnelle · [bastosfilipe.com](https://bastosfilipe.com) · ORCID [0009-0003-6671-1323](https://orcid.org/0009-0003-6671-1323) · CC BY 4.0
 
-`riemann/` : Riemann, étapes 1 à 47 (36 et 37 dans `riemann/leurs/`, compilées sur `lsernau/grh-lean`), méthode Yang-Mills.
+Lean 4 proofs on the Riemann zeta function read through the period-6 structure of the integers.
+Lean 4.32.0, Mathlib `81a5d257` (base: `yang-mills-group/OpenAI-YM-20261028`, revision `3456e5e`);
+steps 36 and 37 (`riemann/leurs/`) compile on the objects of the Alpöge–Sernau proof
+(`lsernau/grh-lean`, revision `72fead1`, Lean 4.35.0). No `sorry`; the only axioms are
+`propext`, `Classical.choice` and `Quot.sound`, checked on every push.
+
+## What is proved
+
+The integers fall, on every block of six, into four classes by their relation to 2 and 3:
+A (neither 2 nor 3 divides n: places 1 and 5), B (2 only: 2 and 4), C (3 only: 3), D (both: 6).
+
+- **Step 40** · On 1…6T the counts are exactly 2T, 2T, T, T at every scale; every power of 10 sits at place 4 · `Riemann40.quatre_familles_par_tour`
+- **Step 50** · On 1…6T + 4 the counts are 2T + 1, 2T + 2, T + 1, T (hence 33…32, 33…33, 16…66, 16…66 from 4 to 10ᵏ) · `Riemann50.compte_jusqu_a_6T_plus_4`
+- **Step 47** · The compensation is the count: A + B + C = 5 × D on every block · `Riemann47.compensation_est_le_compte_des_familles`
+- **Steps 41–42** · With weights 1 on A, B, C and −5 on D, the partial sums of Σ w(n) n⁻ˢ converge for every Re s > 0 (Abel summation, bounded partial sums, no continuation) · `Riemann42.compensated_series_converges`
+- **Steps 43–46** · The limit is (1 − 6^(1−s)) ζ(s) for s ≠ 1; off Re s = 1 its zeros are exactly those of ζ (the identification of the limit uses the identity theorem) · `Riemann46.somme_compensee_tend_vers_zeta`
+- **Step 47** · Class A alone gives (1 − 2⁻ˢ)(1 − 3⁻ˢ) ζ(s); in 0 < Re s < 1, ζ, class A and the compensated sum have the same zeros · `Riemann47.bande_quatre_familles`
+- **Step 49** · A sum carried by class A only, closed by 35 (on the block of 210, places 35 and 175 weigh −34), equals (1 − 35^(1−s))(1 − 2⁻ˢ)(1 − 3⁻ˢ) ζ(s) and has the zeros of ζ in the strip · `Riemann49.bande_rails_seuls`
+- **Step 48** · On 5, 7, 11, 13, 17, …, two neighbours always sum to 6 × (rank + 2): the sum advances by 6 at each step · `Riemann48.la_ligne`
+- **Steps 7, 26, 30, 31** · What the received tools discard: Λ(35) = 0; (μ, Λ) does not separate 35ʳ⁺² from 55ʳ⁺²; the plain sum Σ n⁻ˢ never reaches a zero; outside its domain ζ is fixed by complex differentiability
+- **Steps 36–37** (`riemann/leurs/`) · On the objects of their proof: their summation class sits at place 1 of the blocks of 6 and 24; their weight vanishes on products of distinct primes and on the squares that return to the class; products built on 5, 7 or 11 never enter it
+
+The location of the zeros on Re s = ½ is not redone here: it is the object of Alpöge's proof (announced 20 November 2026, certified in Lean on 21 November 2026).
+
+## Reproduce
+
+```sh
+git clone https://github.com/yang-mills-group/OpenAI-YM-20261028.git
+cd OpenAI-YM-20261028
+git checkout --detach 3456e5e75cf8d4cd558955a5c7638fba2d68f464
+lake exe cache get
+python3 /path/to/this/repo/verifier_riemann.py .
+```
+
+The same check runs on every push (GitHub Actions, `riemann.yml`; `riemann-leurs.yml` for steps 36–37).
+
+## Documents
+
+- *La fonction zêta de Riemann dans la bande critique* (v0.2): the proof in the received language
+- *Riemann par le tour de 6* (v0.2): the same proof in the language of the ARC corpus
+- *L'énigme de Riemann fabriquée par l'outil* (v0.2): how each cut of the received tools posed the question
+
+---
+
+# Bastos.ARC · Riemann (français)
+
+Preuves Lean 4 sur la fonction zêta de Riemann lue par la structure de période 6 des entiers. Sur chaque
+tour de six, les entiers se rangent en quatre familles (les rails 1 et 5, la famille du 2, la famille du 3,
+l'axe 6), qui comptent 2T, 2T, T, T sur T tours, à toute échelle. Rendre à l'axe le poids des cinq autres
+places (2T + 2T + T = 5T) referme chaque tour : la somme refermée converge dans toute la bande et y a
+exactement les zéros de ζ, comme la famille des rails seule, refermée par 35. Les étapes ci-dessus sont
+toutes vertes ; la droite ½ est l'objet de la preuve d'Alpöge, que ce dépôt ne refait pas.
+
+Idées, thèse et lectures : Filipe Bastos. Formalisation Lean et contrôles : avec Claude (Anthropic) et OpenAI Codex.
