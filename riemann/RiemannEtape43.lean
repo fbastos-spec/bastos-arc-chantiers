@@ -33,7 +33,7 @@ theorem tendsto_integral_of_partial_sums_bigO {f : ℕ → ℂ} (hf : f 0 = 0) {
         deriv (fun x : ℝ ↦ (x : ℂ) ^ (-s)) t * ∑ k ∈ Icc 0 ⌊t⌋₊, f k := by
     rw [zero_sub, ← integral_neg, ← integral_const_mul]
     refine setIntegral_congr_fun measurableSet_Ioi fun t ht ↦ ?_
-    dsimp only
+    try dsimp only
     rw [Complex.deriv_ofReal_cpow_const (zero_lt_one.trans ht).ne' (neg_ne_zero.mpr h₂)]
     ring_nf
   rw [key]
