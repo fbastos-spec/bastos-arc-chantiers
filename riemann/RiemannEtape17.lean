@@ -1,5 +1,5 @@
 /- Bastos.ARC — Étape 17 : réunion des tours indépendants.
-   Auteur du corpus : Filipe Bastos. Formalisation proposée, non compilée. -/
+   Auteur du corpus : Filipe Bastos. Formalisation proposée ; compilée (CI, 4 décembre 2026). -/
 import RiemannEtape16
 
 namespace Bastos.ARC.Riemann17

@@ -1,5 +1,5 @@
 /- Bastos.ARC — Étape 21 : séparation axe-volume.
-   Corpus : Filipe Bastos. Proposition Lean non compilée. -/
+   Corpus : Filipe Bastos. Compilée (CI, 4 décembre 2026). -/
 import RiemannEtape20
 
 namespace Bastos.ARC.Riemann21

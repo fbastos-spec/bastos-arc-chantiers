@@ -1,5 +1,5 @@
 /- Bastos.ARC — Étape 23 : centre, miroir et information perdue.
-   Corpus : Filipe Bastos. Proposition non compilée. CC BY 4.0. -/
+   Corpus : Filipe Bastos. Compilée (CI, 4 décembre 2026). CC BY 4.0. -/
 import Mathlib
 
 namespace Bastos.ARC.Riemann23

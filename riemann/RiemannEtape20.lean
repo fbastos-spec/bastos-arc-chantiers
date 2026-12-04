@@ -2,7 +2,7 @@
    Auteur du corpus : Filipe Bastos.
    Sources : The Trinitarian Subtraction (mai 2026),
    Le cube est triangulaire (novembre 2026), étape 19.
-   Formalisation proposée, non compilée. -/
+   Formalisation proposée ; compilée (CI, 4 décembre 2026). -/
 import RiemannEtape19
 
 namespace Bastos.ARC.Riemann20

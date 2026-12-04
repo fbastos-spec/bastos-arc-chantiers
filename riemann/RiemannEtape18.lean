@@ -1,5 +1,5 @@
 /- Bastos.ARC — Étape 18 : réunion multidimensionnelle.
-   Auteur du corpus : Filipe Bastos. Formalisation proposée, non compilée. -/
+   Auteur du corpus : Filipe Bastos. Formalisation proposée ; compilée (CI, 4 décembre 2026). -/
 import RiemannEtape17
 
 namespace Bastos.ARC.Riemann18

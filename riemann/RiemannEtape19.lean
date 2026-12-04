@@ -1,7 +1,7 @@
 /- Bastos.ARC — Étape 19 : bord tétraédrique.
    Auteur du corpus : Filipe Bastos.
    Source : Le cube est triangulaire, v0.1, sections 4.1–4.2.
-   Formalisation proposée, non compilée. -/
+   Formalisation proposée ; compilée (CI, 4 décembre 2026). -/
 import RiemannEtape18
 
 namespace Bastos.ARC.Riemann19

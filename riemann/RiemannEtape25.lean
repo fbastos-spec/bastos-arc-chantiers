@@ -1,6 +1,6 @@
 /- Bastos.ARC — Étape 25 : fractal commun, noyau algébrique.
    Corpus : Filipe Bastos. CC BY 4.0.
-   Proposition non compilée ; aucun raccord analytique supposé. -/
+   Compilée (CI, 4 décembre 2026) ; aucun raccord analytique supposé. -/
 import Mathlib
 namespace Bastos.ARC.Riemann25
 

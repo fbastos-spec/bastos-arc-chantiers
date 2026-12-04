@@ -1,5 +1,5 @@
 /- Bastos.ARC — Étape 22 : Tous les chemins mènent à 35.
-   Corpus : Filipe Bastos. CC BY 4.0. Proposition non compilée. -/
+   Corpus : Filipe Bastos. CC BY 4.0. Compilée (CI, 4 décembre 2026). -/
 import Mathlib
 
 namespace Bastos.ARC.Riemann22

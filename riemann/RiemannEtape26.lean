@@ -1,5 +1,5 @@
 /- Bastos.ARC — Étape 26 : deux lectures, restitution et limites.
-   Corpus Filipe Bastos, CC BY 4.0. Proposition non compilée. -/
+   Corpus Filipe Bastos, CC BY 4.0. Compilée (CI, 4 décembre 2026). -/
 import RiemannEtape15
 
 open ArithmeticFunction

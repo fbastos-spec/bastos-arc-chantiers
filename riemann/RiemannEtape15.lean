@@ -2,7 +2,7 @@
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
 Bastos.ARC — Étape 15 : double extinction et conservation des fondateurs.
-Proposition de formalisation OpenAI, non compilée.
+Formalisation proposée par OpenAI ; compilée (CI, 4 décembre 2026).
 -/
 import RiemannEtape14
 
