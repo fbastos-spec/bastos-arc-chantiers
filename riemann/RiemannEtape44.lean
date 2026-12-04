@@ -27,7 +27,7 @@ theorem G_eq_LSeries (s : ℂ) (hs : 1 < s.re) : G s = LSeries c s := by
   have h1 : Tendsto (fun n ↦ ∑ k ∈ range (n + 1), LSeries.term c s k) atTop (𝓝 (LSeries c s)) :=
     (tendsto_add_atTop_iff_nat 1).mpr hS.hasSum.tendsto_sum_nat
   have h2 : (fun n : ℕ ↦ ∑ k ∈ range (n + 1), LSeries.term c s k) =
-      fun n ↦ ∑ k ∈ Icc 0 n, ((k : ℝ) : ℂ) ^ (-s) * c k := by
+      fun n : ℕ ↦ ∑ k ∈ Icc (0 : ℕ) n, (((k : ℕ) : ℝ) : ℂ) ^ (-s) * c k := by
     funext n
     rw [Nat.range_succ_eq_Icc_zero]
     refine Finset.sum_congr rfl fun k _ ↦ ?_
