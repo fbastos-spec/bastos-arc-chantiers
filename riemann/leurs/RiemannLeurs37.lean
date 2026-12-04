@@ -38,6 +38,7 @@ theorem revient_en_carre (q n e : ℕ) (hq : 0 < q) (h5 : n % 6 = 5)
   refine ⟨he, ?_, h6⟩
   rw [← pow_mul]
   congr 1
+  clear hcl h3 h6
   omega
 
 /-- **Et il y est barré.** Le retour du rail du 5 dans leur classe pèse 0. -/
@@ -55,12 +56,15 @@ theorem fondateurs_hors_classe (q n e : ℕ) (hq : 0 < q) (he : e ≠ 0)
   rcases hf with h | h | h
   · have h1 := un_modulo_diviseur q (n ^ e) 5 hq hcl (by norm_num) (by norm_num)
     have h2 : 5 ∣ n ^ e := dvd_pow h he
+    clear hcl
     omega
   · have h1 := un_modulo_diviseur q (n ^ e) 7 hq hcl (by norm_num) (by norm_num)
     have h2 : 7 ∣ n ^ e := dvd_pow h he
+    clear hcl
     omega
   · have h1 := un_modulo_diviseur q (n ^ e) 11 hq hcl (by norm_num) (by norm_num)
     have h2 : 11 ∣ n ^ e := dvd_pow h he
+    clear hcl
     omega
 
 theorem trente_cinq_hors_classe (q e : ℕ) (hq : 0 < q) (he : e ≠ 0) :
