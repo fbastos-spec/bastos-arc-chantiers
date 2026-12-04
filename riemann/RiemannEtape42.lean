@@ -39,7 +39,8 @@ theorem tendsto_of_partial_sums_bigO {f : ℕ → ℂ} (hf : f 0 = 0) {r : ℝ} 
     · linarith
   · refine .mul_atTop_rpow_of_isBigO_rpow (-(s + 1).re) r _ ?_ ?_ (by rw [← neg_re, neg_add'])
     · have key := isBigO_deriv_ofReal_cpow_const_atTop (-s)
-      have e : (-s).re - 1 = -(s + 1).re := by rw [neg_re, neg_re, add_re, one_re]; ring
+      have e : (-s).re - 1 = -(s + 1).re := by
+        first | (simp only [neg_re, add_re, one_re]; ring) | (simp; ring) | simp
       rw [e] at key
       exact key
     · exact (hO.comp_tendsto tendsto_nat_floor_atTop).trans <|
