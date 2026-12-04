@@ -9,6 +9,8 @@ leur poids l'y éteint. Les delfines faites des fondateurs de leur module (35, 5
 entrent jamais : 5, 7 et 11 divisent le module.
 -/
 
+set_option maxHeartbeats 4000000
+
 noncomputable section
 
 open New

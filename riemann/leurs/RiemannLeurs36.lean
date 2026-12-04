@@ -24,6 +24,8 @@ Ce que l'on montre, sur leurs objets :
    leur critère, que nous nommons sans la remplir.
 -/
 
+set_option maxHeartbeats 4000000
+
 noncomputable section
 
 open New Filter
@@ -55,6 +57,7 @@ theorem leur_classe_est_le_saut_de_24 (q n : ℕ) (hq : 0 < q) (hn : (n : ZMod (
   have h11 := un_modulo_diviseur q n 11 hq hn (by norm_num) (by norm_num)
   clear hn
   have h6 : n % 6 = 1 := by omega
+  have h3 : n % 3 = 1 := by omega
   have h9 : n % 9 = 1 ∨ n % 9 = 4 ∨ n % 9 = 7 := by omega
   exact ⟨h24, h6, h35, h11, h9⟩
 
