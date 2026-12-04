@@ -1,0 +1,29 @@
+name: Riemann on their objects (grh-lean)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch their repository (lsernau/grh-lean 72fead1, Lean 4.35.0, Mathlib 56a00585)
+        run: |
+          git clone https://github.com/lsernau/grh-lean.git ../grh-lean
+          cd ../grh-lean
+          git checkout --detach 72fead102f663d5c7a407964a13dc0cf9d977207
+          cd grh
+          lake exe cache get
+      - name: Build the files of theirs that we import
+        run: |
+          cd ../grh-lean/grh
+          lake build New.Reduction.Zeros.Criterion
+      - name: Compile our steps on their objects and check the axioms
+        run: python3 verifier_leurs.py ../grh-lean/grh
