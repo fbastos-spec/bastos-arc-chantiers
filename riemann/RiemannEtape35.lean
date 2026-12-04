@@ -36,7 +36,7 @@ theorem recul_est_une_echelle (t : ℝ) (n : ℕ) (hn : n ≠ 0) :
 /-- Le poids réel derrière un poids complexe sans signe. -/
 theorem poids_reel {a : ℕ → ℂ} (ha : 0 ≤ a) (n : ℕ) : a n = ((a n).re : ℂ) := by
   have h := (Complex.nonneg_iff.mp (ha n))
-  apply Complex.ext <;> simp [← h.2]
+  exact Complex.ext (by simp) (by simp [h.2.symm])
 
 /-- Le terme de la série dérivée k fois, en un point réel, est réel et sans signe. -/
 theorem terme_derive (a : ℕ → ℂ) (ha : 0 ≤ a) (k : ℕ) (c : ℝ) (n : ℕ) :
@@ -55,6 +55,7 @@ theorem terme_derive (a : ℕ → ℂ) (ha : 0 ≤ a) (k : ℕ) (c : ℝ) (n : �
   rw [Real.rpow_neg hpos.le, ← Complex.ofReal_natCast, ← Complex.ofReal_cpow hpos.le]
   push_cast
   field_simp
+  try simp
 
 /-- **Landau (1905).** Une série à poids sans signe, prolongée par une fonction dérivable autour du
     point réel σ de son bord, converge déjà en σ − r/8. -/
@@ -69,8 +70,8 @@ theorem landau {a : ℕ → ℂ} (ha : 0 ≤ a) {σ r : ℝ} (hr : 0 < r)
   -- le disque autour de c est dans le disque autour de σ
   have hsub : Metric.ball (c : ℂ) (r / 2) ⊆ Metric.ball (σ : ℂ) r := by
     apply Metric.ball_subset_ball'
-    rw [Complex.dist_ofReal, Real.dist_eq, hc, show σ + r / 4 - σ = r / 4 by ring,
-      abs_of_pos (by positivity)]
+    rw [Complex.dist_eq, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, hc,
+      show σ + r / 4 - σ = r / 4 by ring, abs_of_pos (by positivity)]
     linarith
   have hFc : DifferentiableOn ℂ F (Metric.ball (c : ℂ) (r / 2)) := hF.mono hsub
   -- autour de c, F est la série
@@ -88,8 +89,8 @@ theorem landau {a : ℕ → ℂ} (ha : 0 ≤ a) {σ r : ℝ} (hr : 0 < r)
   -- le développement de Taylor en z = c − t
   set z : ℂ := ((c - t : ℝ) : ℂ) with hz
   have hzball : z ∈ Metric.ball (c : ℂ) (r / 2) := by
-    rw [Metric.mem_ball, hz, Complex.dist_ofReal, Real.dist_eq,
-      show c - t - c = -t by ring, abs_neg, abs_of_nonneg ht0, ht]
+    rw [Metric.mem_ball, hz, Complex.dist_eq, ← Complex.ofReal_sub, Complex.norm_real,
+      Real.norm_eq_abs, show c - t - c = -t by ring, abs_neg, abs_of_nonneg ht0, ht]
     linarith
   have hT := Complex.hasSum_taylorSeries_on_ball hFc hzball
   -- chaque terme du développement est Σ_n a(n) n^(−c) (t log n)^k / k!
@@ -107,32 +108,40 @@ theorem landau {a : ℕ → ℂ} (ha : 0 ≤ a) {σ r : ℝ} (hr : 0 < r)
   have hsum_n : ∀ k, HasSum (fun n => g k n)
       ((t ^ k / k !) * (LSeries (LSeries.logMul^[k] a) c).re) := by
     intro k
-    have hs : LSeriesSummable (LSeries.logMul^[k] a) c :=
-      LSeriesSummable_of_abscissaOfAbsConv_lt_re
-        (by rw [LSeries.abscissaOfAbsConv_logPowMul]; exact habs_c)
+    have hs : LSeriesSummable (LSeries.logMul^[k] a) c := by
+      apply LSeriesSummable_of_abscissaOfAbsConv_lt_re
+      first
+        | (rw [LSeries.abscissaOfAbsConv_logPowMul]; exact habs_c)
+        | (rw [LSeries.absicssaOfAbsConv_logPowMul]; exact habs_c)
     have h1 := (hs.hasSum.mapL Complex.reCLM).mul_left (t ^ k / k !)
-    convert h1 using 1
-    funext n
-    simp only [Function.comp_apply, Complex.reCLM_apply]
-    rw [terme_derive a ha k c n, Complex.ofReal_re]
-    simp only [hg]
-    split_ifs
-    · simp
-    · rw [mul_pow]; ring
+    have hfun : (fun n => g k n)
+        = fun n => t ^ k / k ! * (Complex.reCLM ∘ term (LSeries.logMul^[k] a) c) n := by
+      funext n
+      simp only [Function.comp_apply, Complex.reCLM_apply]
+      rw [terme_derive a ha k c n, Complex.ofReal_re]
+      simp only [hg]
+      split_ifs
+      · simp
+      · rw [mul_pow]; ring
+    rw [hfun]
+    exact h1
   have hsum_k : HasSum (fun k => (t ^ k / k !) * (LSeries (LSeries.logMul^[k] a) c).re) (F z).re := by
     have h1 := hT.mapL Complex.reCLM
-    convert h1 using 1
-    funext k
-    simp only [Function.comp_apply, Complex.reCLM_apply, hder, smul_eq_mul, hz]
-    rw [show ((c - t : ℝ) : ℂ) - c = ((-t : ℝ) : ℂ) by push_cast; ring]
-    rw [show ((k ! : ℂ))⁻¹ * (((-t : ℝ) : ℂ) ^ k * ((-1) ^ k * LSeries (LSeries.logMul^[k] a) c))
-        = (((t ^ k / k ! : ℝ)) : ℂ) * LSeries (LSeries.logMul^[k] a) c by
-      push_cast
-      rw [neg_pow, mul_comm ((-1 : ℂ) ^ k) _]
-      have : ((-1 : ℂ) ^ k) * (-1) ^ k = 1 := by rw [← mul_pow]; norm_num
-      field_simp
-      linear_combination (↑t ^ k * LSeries (LSeries.logMul^[k] a) ↑c) * this]
-    rw [Complex.re_ofReal_mul]
+    have hfun : (fun k => (t ^ k / k !) * (LSeries (LSeries.logMul^[k] a) c).re)
+        = Complex.reCLM ∘ (fun k : ℕ => (k ! : ℂ)⁻¹ • (z - c) ^ k • iteratedDeriv k F c) := by
+      funext k
+      simp only [Function.comp_apply, Complex.reCLM_apply, hder, smul_eq_mul, hz]
+      rw [show ((c - t : ℝ) : ℂ) - c = ((-t : ℝ) : ℂ) by push_cast; ring]
+      rw [show ((k ! : ℂ))⁻¹ * (((-t : ℝ) : ℂ) ^ k * ((-1) ^ k * LSeries (LSeries.logMul^[k] a) c))
+          = (((t ^ k / k ! : ℝ)) : ℂ) * LSeries (LSeries.logMul^[k] a) c by
+        push_cast
+        have hm : ((-1 : ℂ) ^ k) * (-1) ^ k = 1 := by rw [← mul_pow]; norm_num
+        rw [neg_pow]
+        field_simp
+        linear_combination (↑t ^ k * LSeries (LSeries.logMul^[k] a) ↑c) * hm]
+      rw [Complex.re_ofReal_mul]
+    rw [hfun, show (F z).re = Complex.reCLM (F z) from rfl]
+    exact h1
   -- les poids sans signe permettent d'échanger les deux sommes
   have hprod : Summable (fun p : ℕ × ℕ => g p.1 p.2) := by
     rw [summable_prod_of_nonneg (fun p => hg0 p.1 p.2)]
@@ -166,6 +175,7 @@ theorem landau {a : ℕ → ℂ} (ha : 0 ≤ a) {σ r : ℝ} (hr : 0 < r)
   · have hpos : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
     rw [poids_reel ha n, Complex.norm_real, Real.norm_of_nonneg (Complex.nonneg_iff.mp (ha n)).1,
       Complex.ofReal_re, Real.rpow_neg hpos.le, div_eq_mul_inv]
+    try simp
 
 end Bastos.ARC.Riemann35
 
