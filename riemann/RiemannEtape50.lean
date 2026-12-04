@@ -25,27 +25,23 @@ theorem compte_jusqu_a_6T_plus_4 (T : ℕ) :
     Nat.count (fun n => trois ((n + 1) % 6)) (6 * T + 4) = T + 1 ∧
     Nat.count (fun n => axe ((n + 1) % 6)) (6 * T + 4) = T := by
   obtain ⟨h1, h2, h3, h4⟩ := quatre_familles_par_tour T
-  have e : ∀ (p : ℕ → Prop) [DecidablePred p],
-      Nat.count (fun n => p ((n + 1) % 6)) (6 * T + 4) =
-        Nat.count (fun n => p ((n + 1) % 6)) (6 * T)
-          + Nat.count (fun k => p ((k + 1) % 6)) 4 := by
-    intro p _
-    have h : ∀ k, (6 * T + k + 1) % 6 = (k + 1) % 6 := fun k => by omega
-    rw [Nat.count_add]
-    simp only [h]
+  have m0 : (6 * T + 1) % 6 = 1 := by omega
+  have m1 : (6 * T + 1 + 1) % 6 = 2 := by omega
+  have m2 : (6 * T + 2 + 1) % 6 = 3 := by omega
+  have m3 : (6 * T + 3 + 1) % 6 = 4 := by omega
+  have e : ∀ (q : ℕ → Prop) [DecidablePred q],
+      Nat.count q (6 * T + 4) = Nat.count q (6 * T) + (if q (6 * T) then 1 else 0)
+        + (if q (6 * T + 1) then 1 else 0) + (if q (6 * T + 2) then 1 else 0)
+        + (if q (6 * T + 3) then 1 else 0) := by
+    intro q _
+    rw [show 6 * T + 4 = 6 * T + 3 + 1 from rfl, Nat.count_succ,
+      show 6 * T + 3 = 6 * T + 2 + 1 from rfl, Nat.count_succ,
+      show 6 * T + 2 = 6 * T + 1 + 1 from rfl, Nat.count_succ, Nat.count_succ]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [e, h1]; have : Nat.count (fun k => rail ((k + 1) % 6)) 4 = 1 := by
-      first | decide | rfl | simp [Nat.count_succ]
-    rw [this]
-  · rw [e, h2]; have : Nat.count (fun k => deux ((k + 1) % 6)) 4 = 2 := by
-      first | decide | rfl | simp [Nat.count_succ]
-    rw [this]
-  · rw [e, h3]; have : Nat.count (fun k => trois ((k + 1) % 6)) 4 = 1 := by
-      first | decide | rfl | simp [Nat.count_succ]
-    rw [this]
-  · rw [e, h4]; have : Nat.count (fun k => axe ((k + 1) % 6)) 4 = 0 := by
-      first | decide | rfl | simp [Nat.count_succ]
-    rw [this]
+  · rw [e, h1]; simp [m0, m1, m2, m3]; try omega
+  · rw [e, h2]; simp [m0, m1, m2, m3]; try omega
+  · rw [e, h3]; simp [m0, m1, m2, m3]; try omega
+  · rw [e, h4]; simp [m0, m1, m2, m3]; try omega
 
 /-- (b) Toute puissance de 10 est 6T + 4. -/
 theorem puissances_de_dix (k : ℕ) (hk : 1 ≤ k) : ∃ T, 10 ^ k = 6 * T + 4 := by
