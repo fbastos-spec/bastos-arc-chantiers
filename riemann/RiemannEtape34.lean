@@ -84,7 +84,7 @@ theorem carre_du_cinq_ne_pese_pas (p k : ℕ) (hp : p.Prime) (h2 : p % 3 = 2) (h
 
 /-- (e) Le rail du 7 ne pèse jamais. -/
 theorem rail_du_sept_ne_pese_pas (p h : ℕ) (h1 : p % 3 = 1) : poids (p ^ h) = 0 := by
-  have hc : p ^ h % 3 = 1 := by rw [Nat.pow_mod, h1, one_pow]
+  have hc : p ^ h % 3 = 1 := by rw [Nat.pow_mod, h1, one_pow]; norm_num
   unfold poids chi3
   rw [if_pos hc]; push_cast; ring
 
