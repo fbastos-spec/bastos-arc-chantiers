@@ -20,7 +20,7 @@ theorem regles_du_pave (a b : ℕ) :
     (a % 6 = 1 → b % 6 = 1 → a * b % 6 = 1) ∧
     (a % 6 = 5 → b % 6 = 1 → a * b % 6 = 5) := by
   refine ⟨fun ha hb => ?_, fun ha hb => ?_, fun ha hb => ?_⟩ <;>
-    rw [Nat.mul_mod, ha, hb]
+    (rw [Nat.mul_mod, ha, hb]; try norm_num)
 
 /-- **Leur module réduit et son premier auxiliaire.** 1 680 = 2 × 24 × 35 ; son premier
 auxiliaire 839 = 1 680 / 2 − 1 est premier, et 840 = 24 × 35. -/
@@ -30,7 +30,7 @@ theorem module_reduit :
 
 /-- **σ garde les delfines, Λ les efface.** -/
 theorem sigma_garde_le_35 : sigma 1 35 = 48 ∧ (48 : ℕ) = 2 * 24 ∧ vonMangoldt 35 = 0 := by
-  refine ⟨by decide, by norm_num, ?_⟩
+  refine ⟨by first | rfl | decide | (simp [sigma_apply]; rfl), by norm_num, ?_⟩
   rw [vonMangoldt_eq_zero_iff, isPrimePow_iff_unique_prime_dvd]
   rintro ⟨p, ⟨_, _⟩, hu⟩
   have h5 := hu 5 ⟨by norm_num, by norm_num⟩
@@ -38,7 +38,8 @@ theorem sigma_garde_le_35 : sigma 1 35 = 48 ∧ (48 : ℕ) = 2 * 24 ∧ vonMango
   omega
 
 /-- La somme des diviseurs du 24. -/
-theorem sigma_du_24 : sigma 1 24 = 60 := by decide
+theorem sigma_du_24 : sigma 1 24 = 60 := by
+  first | rfl | decide | (simp [sigma_apply]; rfl)
 
 end Bastos.ARC.Riemann39
 
