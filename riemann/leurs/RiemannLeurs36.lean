@@ -62,7 +62,8 @@ theorem poids_hors_classe (d : ℕ) [Fact d.Prime] (q n : ℕ)
   have hr := left_ne_zero_of_mul h
   by_contra hc
   apply hr
-  exact Set.indicator_of_notMem (s := {n : ℕ | (n : ZMod q) = 1}) hc _
+  unfold ArithmeticFunction.vonMangoldt.residueClass
+  rw [Set.indicator_of_notMem (show n ∉ {n : ℕ | (n : ZMod q) = 1} from hc)]
 
 /-- **Leur somme vit sur la place des carrés.** Tout terme non nul de leur somme est sur le rail
 du 7, à l'adresse 1 du saut de 24. -/
