@@ -72,11 +72,13 @@ theorem unicite_du_prolongement (g : ℂ → ℂ) (hg : DifferentiableOn ℂ g {
     (hsum : ∀ s : ℂ, 1 < s.re → g s = L 1 s) :
     ∀ s : ℂ, s ≠ 1 → g s = riemannZeta s := by
   have hg_an : AnalyticOnNhd ℂ g {1}ᶜ := hg.analyticOnNhd isOpen_compl_singleton
+  have hdemi : {s : ℂ | 1 < s.re} ∈ 𝓝 (2 : ℂ) :=
+    (isOpen_lt continuous_const Complex.continuous_re).mem_nhds (show (1 : ℝ) < (2 : ℂ).re by norm_num)
   have heq : EqOn g riemannZeta {1}ᶜ :=
     hg_an.eqOn_of_preconnected_of_eventuallyEq analyticOn_riemannZeta
       (isConnected_compl_singleton_of_one_lt_rank (by simp) 1).isPreconnected
       (by simp : (2 : ℂ) ∈ _)
-      (eventuallyEq_of_mem ((isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by simp))
+      (eventuallyEq_of_mem hdemi
         (fun s hs => by rw [hsum s hs, LSeries_one_eq_riemannZeta hs]))
   intro s hs
   exact heq hs

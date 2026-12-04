@@ -6,7 +6,7 @@ open ArithmeticFunction
 open scoped ArithmeticFunction.Moebius
 namespace Bastos.ARC.Riemann26
 
-def lecture (n : ℕ) : ℤ × ℝ := (μ n, vonMangoldt n)
+noncomputable def lecture (n : ℕ) : ℤ × ℝ := (μ n, vonMangoldt n)
 
 theorem collision (r : ℕ) :
     lecture (35 ^ (r+2)) = lecture (55 ^ (r+2)) := by

@@ -35,7 +35,7 @@ theorem cloture_scindee (N : ℕ) (s : ℂ) : S s (9 * N) = (9:ℂ) ^ (-s) * S s
   · intro m _; simp
   · intro n hn; simp only [mem_filter] at hn; exact Nat.mul_div_cancel' hn.2
   · intro m _; push_cast
-    have := Complex.natCast_mul_cpow 9 (m:ℂ) (-s); push_cast at this; rw [this]
+    have := Complex.natCast_mul_natCast_cpow 9 m (-s); push_cast at this; rw [this]
 
 /-- (b) Le repli complet, comme une matriochka. -/
 theorem repli_complet (s : ℂ) (K : ℕ) :

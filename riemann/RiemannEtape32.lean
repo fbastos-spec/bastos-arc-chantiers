@@ -58,9 +58,7 @@ noncomputable def tour6 : ZMod 6 → ℂ := fun j => if j = 0 then -5 else 1
 theorem tour6_a_zero : ∑ j, tour6 j = 0 := by
   show ∑ j : Fin 6, tour6 j = 0
   rw [Fin.sum_univ_six]
-  simp [tour6, show (1 : ZMod 6) ≠ 0 by decide, show (2 : ZMod 6) ≠ 0 by decide,
-    show (3 : ZMod 6) ≠ 0 by decide, show (4 : ZMod 6) ≠ 0 by decide,
-    show (5 : ZMod 6) ≠ 0 by decide]
+  change (-5 : ℂ) + 1 + 1 + 1 + 1 + 1 = 0
   norm_num
 
 /-- (c) Quand le 6 garde sa clôture, il n'y a pas de pôle : dérivable partout, 1 compris. -/

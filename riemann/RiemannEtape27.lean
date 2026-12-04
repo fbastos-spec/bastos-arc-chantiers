@@ -132,8 +132,7 @@ theorem reunion_des_lectures (r : ℕ) (hr : 1 ≤ r) :
     have := Real.log_lt_log (by positivity) hlt
     linarith
   · have := (rang_commun_conserve 5 7 r (by norm_num) (by norm_num) (by norm_num)).2.2
-    norm_num at this
-    exact this
+    simpa only [show 5 * 7 = 35 by decide] using this
   · have h7 : ¬ (7 ∣ 55) := by norm_num
     rw [Nat.factorization_pow]
     simp [Nat.factorization_eq_zero_of_not_dvd h7]

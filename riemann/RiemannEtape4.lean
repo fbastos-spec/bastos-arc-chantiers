@@ -54,7 +54,7 @@ theorem lisse_et_carre {s : ℂ} (hs : 1 < s.re) :
     · rw [← tsum_mul_left]; congr 1; funext m
       simp only [Set.indicator, Set.mem_setOf_eq, dvd_mul_right, if_true, hfdef]
       push_cast
-      have h9 := Complex.natCast_mul_cpow 9 (m:ℂ) s; push_cast at h9; rw [h9, one_div_mul_one_div]
+      have h9 := Complex.natCast_mul_natCast_cpow 9 m s; push_cast at h9; rw [h9, one_div_mul_one_div]
     · intro n hn
       have : 9 ∣ n := by
         by_contra h; exact hn (by simp [Set.indicator, h])

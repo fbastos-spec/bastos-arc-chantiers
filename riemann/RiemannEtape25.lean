@@ -5,7 +5,7 @@ import Mathlib
 namespace Bastos.ARC.Riemann25
 
 def volume (L x : ℝ) : ℝ := x^3 + (L-x)^3
-def ecart (L x : ℝ) : ℝ := volume L x - L^3/4
+noncomputable def ecart (L x : ℝ) : ℝ := volume L x - L^3/4
 
 theorem differentiel (L x : ℝ) :
     ecart L x = 3*L*(x-L/2)^2 := by
