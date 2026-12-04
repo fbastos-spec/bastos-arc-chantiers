@@ -37,7 +37,7 @@ theorem compensation_est_le_compte_des_familles (T : ℕ) :
   ring
 
 /-- La famille des rails sur le tour de 6 : 1 aux places 1 et 5, 0 ailleurs. -/
-noncomputable def rails6 : ZMod 6 → ℂ := fun j => if j = 1 ∨ j = 5 then 1 else 0
+noncomputable def rails6 : ZMod 6 → ℂ := fun j => if j.val = 1 ∨ j.val = 5 then 1 else 0
 
 /-- Le tour compensé se lit famille par famille : 1 sur rails, 2 et 3 ; −5 sur l'axe. -/
 theorem tour6_par_familles (j : ZMod 6) :
