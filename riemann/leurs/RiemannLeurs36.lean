@@ -53,7 +53,10 @@ theorem leur_classe_est_le_saut_de_24 (q n : ℕ) (hq : 0 < q) (hn : (n : ZMod (
   have h24 := un_modulo_diviseur q n 24 hq hn (by norm_num) (by norm_num)
   have h35 := un_modulo_diviseur q n 35 hq hn (by norm_num) (by norm_num)
   have h11 := un_modulo_diviseur q n 11 hq hn (by norm_num) (by norm_num)
-  refine ⟨h24, by omega, h35, h11, by omega⟩
+  clear hn
+  have h6 : n % 6 = 1 := by omega
+  have h9 : n % 9 = 1 ∨ n % 9 = 4 ∨ n % 9 = 7 := by omega
+  exact ⟨h24, h6, h35, h11, h9⟩
 
 /-- Leur poids est nul hors de leur classe. -/
 theorem poids_hors_classe (d : ℕ) [Fact d.Prime] (q n : ℕ)
