@@ -28,7 +28,7 @@ theorem tendsto_of_partial_sums_bigO {f : ℕ → ℂ} (hf : f 0 = 0) {r : ℝ} 
   have h₃ (t : ℝ) (ht : t ∈ Set.Ici 1) : DifferentiableAt ℝ (fun x : ℝ ↦ (x : ℂ) ^ (-s)) t :=
     differentiableAt_id.ofReal_cpow_const (zero_lt_one.trans_le ht).ne' (neg_ne_zero.mpr h₂)
   refine ⟨_, tendsto_sum_mul_atTop_nhds_one_sub_integral₀ (f := fun x : ℝ ↦ (x : ℂ) ^ (-s))
-    (l := 0) hf h₃ ?_ ?_ ?_ (integrableAtFilter_rpow_atTop_iff.mpr h₁)⟩
+    (l := 0) f hf h₃ ?_ ?_ ?_ (integrableAtFilter_rpow_atTop_iff.mpr h₁)⟩
   · exact (Iff.mpr integrableOn_Ici_iff_integrableOn_Ioi <|
       integrableOn_Ioi_deriv_ofReal_cpow zero_lt_one
         (by simpa using hr.trans_lt hs)).locallyIntegrableOn
@@ -59,8 +59,10 @@ theorem partial_sum_c (n : ℕ) : ∑ k ∈ Icc 0 n, c k = ((n % 6 : ℕ) : ℂ)
       split_ifs <;> omega
     have hc : c (n + 1) = (w (n + 1) : ℂ) := by
       simp [c]
+    have h2 := congrArg (fun z : ℤ ↦ (z : ℂ)) hz
+    simp only [Int.cast_add, Int.cast_natCast] at h2
     rw [hc]
-    exact_mod_cast hz
+    exact h2
 
 /-- The partial sums are bounded: `O(n ^ 0)`. -/
 theorem partial_sum_c_bigO :
