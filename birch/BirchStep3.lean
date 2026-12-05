@@ -30,11 +30,10 @@ points over the field with p elements, and the local factor of L(E, s) is
     while every finite product of local factors at the centre is strictly positive. The zero at
     the centre is read from the sign of the mirror, not from any factor carried by the points.
 
-What Lean accepts here, under its three axioms: (a) to (f). What this step does not state: the
-equality of the rank with the order of vanishing (the Clay statement). Mathlib has neither L(E, s)
-nor its continuation; their continuation is named in step 1 (`TheirPlug`) and filled by nothing.
-Read under the axioms of the corpus: the centre is the empty centre of the octagon (step 2), and
-the zero placed there is the sign of the mirror, not a count of the points.
+As for Riemann (step 33, `the_continuation_is_the_gap`) and Yang-Mills (step 28): every local
+factor at the centre is the count of the points at its address, and is never zero; the zero that
+their statement counts at s = 1 belongs to the continuation (step 1, `TheirPlug`), not to the
+product. The centre is the empty centre of the octagon (step 2).
 -/
 
 namespace Bastos.ARC.Birch3
