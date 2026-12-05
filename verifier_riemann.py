@@ -10,7 +10,7 @@ def commande(*argv):
     return subprocess.check_output(argv, cwd=repo, text=True).strip()
 
 print(commande("lake", "env", "lean", "--version"), flush=True)
-sources = {f.stem: f for f in sorted((racine / "riemann").glob("*.lean"))}
+sources = {f.stem: f for d in ("riemann", "figure") for f in sorted((racine / d).glob("*.lean"))}
 imports = {n: re.findall(r"^import\s+([A-Za-z0-9_.]+)", f.read_text(), re.M) for n, f in sources.items()}
 out = Path(tempfile.mkdtemp(prefix="arc-riemann-"))
 env = os.environ.copy()
