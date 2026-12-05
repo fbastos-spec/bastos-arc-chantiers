@@ -1,30 +1,37 @@
-/- Bastos.ARC — Étape 25 : fractal commun, noyau algébrique.
-   Corpus : Filipe Bastos. CC BY 4.0.
-   Compilée (CI, 4 décembre 2026) ; aucun raccord analytique supposé. -/
+/-
+Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
+Authors: Filipe Bastos
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+
+Bastos.ARC · Step 25: shared fractal, algebraic core.
+Corpus: Filipe Bastos. CC BY 4.0.
+Compiled (CI, 4 December 2026). No analytic junction is assumed.
+-/
 import Mathlib
 namespace Bastos.ARC.Riemann25
 
 def volume (L x : ℝ) : ℝ := x^3 + (L-x)^3
-noncomputable def ecart (L x : ℝ) : ℝ := volume L x - L^3/4
+noncomputable def spread (L x : ℝ) : ℝ := volume L x - L^3/4
 
-theorem differentiel (L x : ℝ) :
-    ecart L x = 3*L*(x-L/2)^2 := by
-  unfold ecart volume
+theorem differential (L x : ℝ) :
+    spread L x = 3*L*(x-L/2)^2 := by
+  unfold spread volume
   ring
 
-theorem projection_volume (m L x : ℝ) :
+theorem volume_projection (m L x : ℝ) :
     volume (m*L) (m*x) = m^3*volume L x := by
   unfold volume
   ring
 
-theorem projection_ecart (m L x : ℝ) :
-    ecart (m*L) (m*x) = m^3*ecart L x := by
-  simp only [differentiel]
+theorem spread_projection (m L x : ℝ) :
+    spread (m*L) (m*x) = m^3*spread L x := by
+  simp only [differential]
   ring
 
-theorem centre_unique (L x : ℝ) (hL : 0 < L) :
-    ecart L x = 0 ↔ x = L/2 := by
-  rw [differentiel]
+theorem unique_centre (L x : ℝ) (hL : 0 < L) :
+    spread L x = 0 ↔ x = L/2 := by
+  rw [differential]
   constructor
   · intro h
     rcases mul_eq_zero.mp h with h1 | h2
@@ -38,31 +45,42 @@ theorem centre_unique (L x : ℝ) (hL : 0 < L) :
     rw [h]
     ring
 
-theorem exclusion_hors_centre (L x : ℝ) (hL : 0 < L)
-    (hx : x ≠ L/2) : 0 < ecart L x := by
-  rw [differentiel]
+theorem exclusion_off_centre (L x : ℝ) (hL : 0 < L)
+    (hx : x ≠ L/2) : 0 < spread L x := by
+  rw [differential]
   exact mul_pos (by positivity) (sq_pos_of_ne_zero (sub_ne_zero.mpr hx))
 
-theorem pivot_189 : volume 9 4 = 189 ∧ ecart 9 4 = 27/4 := by
-  norm_num [volume, ecart]
+theorem pivot_189 : volume 9 4 = 189 ∧ spread 9 4 = 27/4 := by
+  norm_num [volume, spread]
 
-theorem battement_35_385 (m : ℤ) :
+theorem beat_35_385 (m : ℤ) :
     24*(35*m)-1+1 = m*(24*35-1+1) := by ring
 
-theorem fondation_385 : (24 : ℕ)*35*11 = 9240 ∧ 2*24*385 = 18480 := by decide
+theorem foundation_385 : (24 : ℕ)*35*11 = 9240 ∧ 2*24*385 = 18480 := by decide
 
-theorem centre_normalise (L x : ℝ) (hL : L ≠ 0) :
-    ecart L x / L^3 = 3*(x/L-1/2)^2 := by
-  rw [differentiel]
+theorem normalised_centre (L x : ℝ) (hL : L ≠ 0) :
+    spread L x / L^3 = 3*(x/L-1/2)^2 := by
+  rw [differential]
   field_simp [hL] <;> ring
 
-#print axioms differentiel
-#print axioms projection_volume
-#print axioms projection_ecart
-#print axioms centre_unique
-#print axioms exclusion_hors_centre
+#print axioms differential
+#print axioms volume_projection
+#print axioms spread_projection
+#print axioms unique_centre
+#print axioms exclusion_off_centre
 #print axioms pivot_189
-#print axioms battement_35_385
-#print axioms fondation_385
-#print axioms centre_normalise
+#print axioms beat_35_385
+#print axioms foundation_385
+#print axioms normalised_centre
+-- French names kept as aliases (cited in earlier documents).
+alias ecart := spread
+alias differentiel := differential
+alias projection_volume := volume_projection
+alias projection_ecart := spread_projection
+alias centre_unique := unique_centre
+alias exclusion_hors_centre := exclusion_off_centre
+alias battement_35_385 := beat_35_385
+alias fondation_385 := foundation_385
+alias centre_normalise := normalised_centre
+
 end Bastos.ARC.Riemann25

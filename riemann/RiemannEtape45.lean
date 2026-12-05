@@ -89,7 +89,7 @@ theorem G_eq_LFunction (s : ℂ) (hs : 0 < s.re) :
   have hU : IsOpen {s : ℂ | 0 < s.re} := isOpen_lt continuous_const Complex.continuous_re
   have hGa : AnalyticOnNhd ℂ G {s : ℂ | 0 < s.re} := differentiableOn_G.analyticOnNhd hU
   have hLa : AnalyticOnNhd ℂ (ZMod.LFunction Bastos.ARC.Riemann32.tour6) {s : ℂ | 0 < s.re} :=
-    fun z _ ↦ Bastos.ARC.Riemann32.tour6_compense.analyticAt z
+    fun z _ ↦ Bastos.ARC.Riemann32.tour6_compensated.analyticAt z
   have h2 : {s : ℂ | 1 < s.re} ∈ 𝓝 (2 : ℂ) :=
     (isOpen_lt continuous_const Complex.continuous_re).mem_nhds
       (show (1 : ℝ) < (2 : ℂ).re by norm_num)

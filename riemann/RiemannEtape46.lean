@@ -35,7 +35,7 @@ theorem sum_over_block_six (f : ZMod 6 → ℂ) :
 /-- (a) The full block of six is ζ, for s ≠ 1. -/
 theorem LFunction_full_eq_zeta (s : ℂ) (hs : s ≠ 1) :
     ZMod.LFunction full6 s = riemannZeta s := by
-  refine Bastos.ARC.Riemann31.unicite_du_prolongement (ZMod.LFunction full6)
+  refine Bastos.ARC.Riemann31.continuation_uniqueness (ZMod.LFunction full6)
     (fun z hz => (ZMod.differentiableAt_LFunction full6 z (Or.inl hz)).differentiableWithinAt)
     (fun z hz => ?_) s hs
   rw [ZMod.LFunction_eq_LSeries full6 hz]

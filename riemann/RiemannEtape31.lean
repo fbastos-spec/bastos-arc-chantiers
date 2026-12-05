@@ -1,29 +1,29 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
 
-Riemann, étape 31 : quatre zéros qui ne sont pas le même objet, et ce que l'unicité garantit.
-Comme Yang-Mills, étapes 30 à 32 : même objet, plusieurs lectures, la transformation exacte entre elles.
+Riemann, step 31: four zeros that are not the same object, and what uniqueness guarantees.
+As in Yang-Mills, steps 30 to 32: same object, several readings, the exact transformation between them.
 
-Quatre objets que leur vocabulaire appelle tous « zéro » ou fait passer par zéro :
-1. le zéro de convention : leur outil lit 0 une somme qui n'existe pas (Re s ≤ 1) ;
-2. le zéro du prolongement : riemannZeta s = 0 ;
-3. le zéro de von Mangoldt : Λ(35) = 0, le poids qui ne voit pas la jonction ;
-4. la position occupée : 35 = 5 × 7 est une place pleine, de poids de Möbius 1.
+Four objects that their vocabulary calls « zero » or routes through zero:
+1. the convention zero: their tool reads 0 for a sum that does not exist (Re s ≤ 1);
+2. the continuation zero: riemannZeta s = 0;
+3. the von Mangoldt zero: Λ(35) = 0, the weight that does not see the junction;
+4. the occupied position: 35 = 5 × 7 is a full place, of Möbius weight 1.
 
-(a) `zero_de_convention` : la somme des places lue par leur outil vaut 0 sur tout Re s ≤ 1.
-(b) `convention_n_est_pas_la_cause` : en s = 0 le zéro de convention est là, et leur zêta vaut −1/2 :
-    la convention ne fabrique pas les zéros du prolongement. Leur zêta n'est pas défini par cette somme.
-(c) `zero_du_prolongement` : leur zêta s'annule en −2, là où il n'y a pas de somme.
-(d) `trente_cinq_quatre_lectures` : en 35, Λ vaut 0, la place est pleine (5 × 7, poids de Möbius 1),
-    la somme des places existe et vaut leur zêta, et leur zêta n'y vaut pas 0.
-(e) `unicite_du_prolongement` : toute fonction dérivable hors de 1 qui égale la somme des places
-    sur Re s > 1 est leur zêta partout hors de 1. L'unicité est réelle.
-(f) `identite_sans_lecture_arithmetique` : l'unicité fixe la fonction ; elle ne fait pas de la
-    fonction la somme des places hors du domaine : en s = 0, la somme n'existe pas, et la fonction
-    n'est pas ce que l'outil lit de la somme.
+(a) `convention_zero`: the sum of the places read by their tool is 0 on all of Re s ≤ 1.
+(b) `convention_is_not_the_cause`: at s = 0 the convention zero is there, and their zeta is −1/2:
+    the convention does not manufacture the zeros of the continuation. Their zeta is not defined by this sum.
+(c) `continuation_zero`: their zeta vanishes at −2, where there is no sum.
+(d) `thirty_five_four_readings`: at 35, Λ is 0, the place is full (5 × 7, Möbius weight 1),
+    the sum of the places exists and equals their zeta, and their zeta is not 0 there.
+(e) `continuation_uniqueness`: every function differentiable off 1 that equals the sum of the places
+    on Re s > 1 is their zeta everywhere off 1. The uniqueness is real.
+(f) `identity_without_arithmetic_reading`: uniqueness fixes the function; it does not make the
+    function the sum of the places outside the domain: at s = 0 the sum does not exist, and the function
+    is not what the tool reads from the sum.
 -/
 import Mathlib
 
@@ -32,18 +32,18 @@ open scoped ArithmeticFunction.Moebius LSeries.notation Topology
 
 namespace Bastos.ARC.Riemann31
 
-/-- (a) Le zéro de convention, sur tout le demi-plan Re s ≤ 1. -/
-theorem zero_de_convention {s : ℂ} (hs : s.re ≤ 1) : L 1 s = 0 := by
+/-- (a) The convention zero, on the whole half-plane Re s ≤ 1. -/
+theorem convention_zero {s : ℂ} (hs : s.re ≤ 1) : L 1 s = 0 := by
   apply LSeries.eq_zero_of_not_LSeriesSummable
   rw [LSeriesSummable_one_iff]; linarith
 
-/-- (b) La convention n'est pas la cause des zéros du prolongement. -/
-theorem convention_n_est_pas_la_cause :
+/-- (b) The convention is not the cause of the zeros of the continuation. -/
+theorem convention_is_not_the_cause :
     ∃ s : ℂ, L 1 s = 0 ∧ riemannZeta s ≠ 0 :=
-  ⟨0, zero_de_convention (by simp), by rw [riemannZeta_zero]; norm_num⟩
+  ⟨0, convention_zero (by simp), by rw [riemannZeta_zero]; norm_num⟩
 
-/-- (c) Le zéro du prolongement, là où il n'y a pas de somme. -/
-theorem zero_du_prolongement :
+/-- (c) The continuation zero, where there is no sum. -/
+theorem continuation_zero :
     riemannZeta (-2) = 0 ∧ ¬ LSeriesSummable 1 (-2) := by
   refine ⟨?_, ?_⟩
   · have h := riemannZeta_neg_two_mul_nat_add_one 0
@@ -51,8 +51,8 @@ theorem zero_du_prolongement :
     exact h
   · rw [LSeriesSummable_one_iff]; norm_num
 
-/-- (d) Le 35, lu de quatre façons. -/
-theorem trente_cinq_quatre_lectures :
+/-- (d) The 35, read in four ways. -/
+theorem thirty_five_four_readings :
     vonMangoldt 35 = 0 ∧ (35 : ℕ) = 5 * 7 ∧ μ 35 = 1 ∧
     L 1 (35 : ℂ) = riemannZeta 35 ∧ riemannZeta 35 ≠ 0 := by
   refine ⟨?_, by norm_num, ?_, LSeries_one_eq_riemannZeta (by norm_num),
@@ -67,8 +67,8 @@ theorem trente_cinq_quatre_lectures :
       moebius_apply_prime (by norm_num), moebius_apply_prime (by norm_num)]
     norm_num
 
-/-- (e) L'unicité du prolongement : une seule fonction dérivable hors de 1 prolonge la somme. -/
-theorem unicite_du_prolongement (g : ℂ → ℂ) (hg : DifferentiableOn ℂ g {1}ᶜ)
+/-- (e) Uniqueness of the continuation: a single function differentiable off 1 continues the sum. -/
+theorem continuation_uniqueness (g : ℂ → ℂ) (hg : DifferentiableOn ℂ g {1}ᶜ)
     (hsum : ∀ s : ℂ, 1 < s.re → g s = L 1 s) :
     ∀ s : ℂ, s ≠ 1 → g s = riemannZeta s := by
   have hg_an : AnalyticOnNhd ℂ g {1}ᶜ := hg.analyticOnNhd isOpen_compl_singleton
@@ -83,20 +83,28 @@ theorem unicite_du_prolongement (g : ℂ → ℂ) (hg : DifferentiableOn ℂ g {
   intro s hs
   exact heq hs
 
-/-- (f) L'unicité fixe la fonction, pas sa lecture comme somme des places hors du domaine. -/
-theorem identite_sans_lecture_arithmetique :
+/-- (f) Uniqueness fixes the function, not its reading as a sum of places outside the domain. -/
+theorem identity_without_arithmetic_reading :
     (∀ g : ℂ → ℂ, DifferentiableOn ℂ g {1}ᶜ → (∀ s : ℂ, 1 < s.re → g s = L 1 s) →
       ∀ s : ℂ, s ≠ 1 → g s = riemannZeta s) ∧
     ¬ LSeriesSummable 1 0 ∧ riemannZeta 0 ≠ L 1 0 := by
-  refine ⟨unicite_du_prolongement, ?_, ?_⟩
+  refine ⟨continuation_uniqueness, ?_, ?_⟩
   · rw [LSeriesSummable_one_iff]; simp
-  · rw [riemannZeta_zero, zero_de_convention (by simp)]; norm_num
+  · rw [riemannZeta_zero, convention_zero (by simp)]; norm_num
+
+-- French names kept as aliases (cited in earlier documents).
+alias zero_de_convention := convention_zero
+alias convention_n_est_pas_la_cause := convention_is_not_the_cause
+alias zero_du_prolongement := continuation_zero
+alias trente_cinq_quatre_lectures := thirty_five_four_readings
+alias unicite_du_prolongement := continuation_uniqueness
+alias identite_sans_lecture_arithmetique := identity_without_arithmetic_reading
 
 end Bastos.ARC.Riemann31
 
-#print axioms Bastos.ARC.Riemann31.zero_de_convention
-#print axioms Bastos.ARC.Riemann31.convention_n_est_pas_la_cause
-#print axioms Bastos.ARC.Riemann31.zero_du_prolongement
-#print axioms Bastos.ARC.Riemann31.trente_cinq_quatre_lectures
-#print axioms Bastos.ARC.Riemann31.unicite_du_prolongement
-#print axioms Bastos.ARC.Riemann31.identite_sans_lecture_arithmetique
+#print axioms Bastos.ARC.Riemann31.convention_zero
+#print axioms Bastos.ARC.Riemann31.convention_is_not_the_cause
+#print axioms Bastos.ARC.Riemann31.continuation_zero
+#print axioms Bastos.ARC.Riemann31.thirty_five_four_readings
+#print axioms Bastos.ARC.Riemann31.continuation_uniqueness
+#print axioms Bastos.ARC.Riemann31.identity_without_arithmetic_reading

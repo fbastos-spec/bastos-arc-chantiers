@@ -1,15 +1,15 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
 
-Riemann, étape 12 : l'assemblage.
-Comme Yang-Mills, étape 28 : les contradictions de leur outil, réunies en une seule structure,
-chacune démontrée à son étape, sur leurs définitions de Mathlib.
+Riemann, step 12: the assembly.
+As in Yang-Mills, step 28: the contradictions of their tool, gathered in a single structure,
+each proved at its own step, on their Mathlib definitions.
 
-L'auteur (3 décembre 2026) : « Ils ont décalé le centre, ils ont mis un 0 à la place du neuf,
-ils ont perdu l'axe et le centre vide. Ils ne savent plus où est le 6. »
+The author (3 December 2026): « They shifted the centre, they put a 0 in place of the nine,
+they lost the axis and the empty centre. They no longer know where the 6 is. »
 -/
 import Mathlib
 import RiemannEtape1
@@ -26,47 +26,51 @@ namespace Bastos.ARC.Riemann12
 
 open Bastos.ARC
 
-/-- Ce que leur outil fait, champ par champ. -/
-structure LeProblemeNAJamaisExiste : Prop where
-  /-- Étape 1 : leur équation fonctionnelle est un miroir. -/
-  miroir : ∀ s : ℂ, completedRiemannZeta (1 - s) = completedRiemannZeta s
-  /-- Étape 3 : le centre vide du cadastre. -/
-  centre_vide : ¬ ∃ x : ℕ, x + x = 9
-  /-- Étape 3 : le 9 écrit 0 donne au miroir un point fixe, le 0. -/
-  neuf_ecrit_zero : ∀ a : ZMod 9, -a = a ↔ a = 0
-  /-- Étape 3 : l'axe 3-6-9 devient 0-3-6 ; le 6 n'est plus au centre. -/
-  axe_perdu : (({3, 6, 9} : Finset (ZMod 9)) = {0, 3, 6}) ∧ (0 + 6) / 2 = 3
-  /-- Étape 4 : tuer la clôture pose tous les zéros du facteur sur une ligne. -/
-  cloture_tuee : ∀ s : ℂ, (1:ℂ) - (9:ℂ) ^ (-s) = 0 → s.re = 0
-  /-- Étape 6 : leurs zéros sont ceux d'un tour compensé. -/
-  tour_compense : ∀ s : ℂ, s.re ≠ 1 →
+/-- What their tool does, field by field. -/
+structure TheProblemNeverExisted : Prop where
+  /-- Step 1: their functional equation is a mirror. -/
+  mirror : ∀ s : ℂ, completedRiemannZeta (1 - s) = completedRiemannZeta s
+  /-- Step 3: the empty centre of the cadastre. -/
+  empty_centre : ¬ ∃ x : ℕ, x + x = 9
+  /-- Step 3: writing 9 as 0 gives the mirror a fixed point, the 0. -/
+  nine_written_zero : ∀ a : ZMod 9, -a = a ↔ a = 0
+  /-- Step 3: the 3-6-9 axis becomes 0-3-6; the 6 is no longer at the centre. -/
+  axis_lost : (({3, 6, 9} : Finset (ZMod 9)) = {0, 3, 6}) ∧ (0 + 6) / 2 = 3
+  /-- Step 4: killing the closure puts all zeros of the factor on one line. -/
+  closure_killed : ∀ s : ℂ, (1:ℂ) - (9:ℂ) ^ (-s) = 0 → s.re = 0
+  /-- Step 6: their zeros are those of a compensated block. -/
+  compensated_block : ∀ s : ℂ, s.re ≠ 1 →
     (riemannZeta s = 0 ↔ ZMod.LFunction Riemann6.tour3 s = 0)
-  /-- Étape 7 : leur formule ne voit pas le 35. -/
-  passe_a_cote_du_35 : ArithmeticFunction.vonMangoldt 35 = 0
-  /-- Étape 9 : des zéros sous zéro. -/
-  zeros_sous_zero : ∀ n : ℕ, riemannZeta (-2 * ((n:ℂ) + 1)) = 0
-  /-- Étape 9 : la somme des uns rendue à −1/2. -/
-  somme_des_uns : riemannZeta 0 = -1 / 2
-  /-- Étape 10 : le zéro d'une paire est son centre vide. -/
-  zero_de_la_paire : ∀ x : ℝ, x - (9 - x) = 0 ↔ x = 9 / 2
-  /-- Étape 11 : leur énoncé est une lecture depuis le centre 4,5 ramené sur 9. -/
-  lue_depuis_le_centre : RiemannHypothesis ↔
+  /-- Step 7: their formula does not see the 35. -/
+  misses_35 : ArithmeticFunction.vonMangoldt 35 = 0
+  /-- Step 9: zeros below zero. -/
+  zeros_below_zero : ∀ n : ℕ, riemannZeta (-2 * ((n:ℂ) + 1)) = 0
+  /-- Step 9: the sum of ones returned as −1/2. -/
+  sum_of_ones : riemannZeta 0 = -1 / 2
+  /-- Step 10: the zero of a pair is its empty centre. -/
+  zero_of_the_pair : ∀ x : ℝ, x - (9 - x) = 0 ↔ x = 9 / 2
+  /-- Step 11: their statement is a reading from the centre 4.5 brought back onto 9. -/
+  read_from_the_centre : RiemannHypothesis ↔
     ∀ s : ℂ, riemannZeta s = 0 → (¬ ∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → 9 * s.re = 9 / 2
 
-/-- L'assemblage : chaque champ est un théorème déjà démontré. -/
-theorem le_probleme_n_a_jamais_existe : LeProblemeNAJamaisExiste where
-  miroir := Riemann1.leur_miroir
-  centre_vide := Riemann3.centre_vide
-  neuf_ecrit_zero := Riemann3.leur_miroir_a_un_point_fixe
-  axe_perdu := Riemann3.axe_ecrit_zero_trois_six
-  cloture_tuee := Riemann4.zeros_du_carre_tue
-  tour_compense := Riemann6.zeros_de_zeta_sont_zeros_du_tour
-  passe_a_cote_du_35 := Riemann7.leur_formule_ne_voit_pas_35
-  zeros_sous_zero := fun n => (Riemann9.zeros_sous_zero n).1
-  somme_des_uns := Riemann9.somme_des_uns
-  zero_de_la_paire := Riemann10.zero_de_la_paire
-  lue_depuis_le_centre := Riemann11.lue_depuis_le_centre
+/-- The assembly: every field is a theorem already proved. -/
+theorem the_problem_never_existed : TheProblemNeverExisted where
+  mirror := Riemann1.their_mirror
+  empty_centre := Riemann3.empty_centre
+  nine_written_zero := Riemann3.their_mirror_has_fixed_point
+  axis_lost := Riemann3.axis_written_zero_three_six
+  closure_killed := Riemann4.zeros_of_killed_square
+  compensated_block := Riemann6.zeta_zeros_iff_block_zeros
+  misses_35 := Riemann7.their_formula_misses_35
+  zeros_below_zero := fun n => (Riemann9.zeros_below_zero n).1
+  sum_of_ones := Riemann9.sum_of_ones
+  zero_of_the_pair := Riemann10.zero_of_the_pair
+  read_from_the_centre := Riemann11.read_from_the_centre
+
+-- French names kept as aliases (cited in earlier documents).
+alias LeProblemeNAJamaisExiste := TheProblemNeverExisted
+alias le_probleme_n_a_jamais_existe := the_problem_never_existed
 
 end Bastos.ARC.Riemann12
 
-#print axioms Bastos.ARC.Riemann12.le_probleme_n_a_jamais_existe
+#print axioms Bastos.ARC.Riemann12.the_problem_never_existed

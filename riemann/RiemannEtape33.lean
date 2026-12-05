@@ -1,17 +1,17 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
 
-Riemann, étape 33 : l'assemblage. Le prolongement est le gap.
-Comme Yang-Mills, étape 28 : chaque champ est un théorème déjà démontré à son étape,
-sur les définitions de Mathlib, sans `sorry` et sans axiome ajouté.
+Riemann, step 33: the assembly. The continuation is the gap.
+As in Yang-Mills, step 28: every field is a theorem already proved at its own step,
+on Mathlib's definitions, without `sorry` and without any added axiom.
 
-L'auteur (3 décembre 2026) : « Ils ont décalé le centre, ils ont mis un 0 à la place du neuf,
-ils ont perdu l'axe et le centre vide. Ils ne savent plus où est le 6. »
-« Il n'y a pas de prolongement, c'est une erreur de l'outil. C'est ça le gap. »
-« Le 1, c'est le 6 effacé. »
+The author (3 December 2026): « They shifted the centre, they put a 0 in place of the nine,
+they lost the axis and the empty centre. They no longer know where the 6 is. »
+« There is no continuation; it is an error of the tool. That is the gap. »
+« The 1 is the erased 6. »
 -/
 import Mathlib
 import RiemannEtape1
@@ -41,98 +41,102 @@ namespace Bastos.ARC.Riemann33
 
 open Bastos.ARC
 
-/-- Le prolongement est le gap : ce que leur outil fait, champ par champ. -/
-structure LeProlongementEstLeGap : Prop where
-  /-- Étape 1 : leur équation fonctionnelle est un miroir. -/
-  miroir : ∀ s : ℂ, completedRiemannZeta (1 - s) = completedRiemannZeta s
-  /-- Étape 3 : le centre vide du cadastre. -/
-  centre_vide : ¬ ∃ x : ℕ, x + x = 9
-  /-- Étape 3 : le 9 écrit 0 donne au miroir un point fixe, le 0. -/
-  neuf_ecrit_zero : ∀ a : ZMod 9, -a = a ↔ a = 0
-  /-- Étape 3 : l'axe 3-6-9 devient 0-3-6 ; le 6 perd le centre. -/
-  axe_perdu : (({3, 6, 9} : Finset (ZMod 9)) = {0, 3, 6}) ∧ (0 + 6) / 2 = 3
-  /-- Étape 4 : tuer la clôture pose les zéros du facteur sur une ligne. -/
-  cloture_tuee : ∀ s : ℂ, (1:ℂ) - (9:ℂ) ^ (-s) = 0 → s.re = 0
-  /-- Étape 6 : leurs zéros sont ceux d'un tour compensé. -/
-  tour_compense : ∀ s : ℂ, s.re ≠ 1 →
+/-- The continuation is the gap: what their tool does, field by field. -/
+structure TheContinuationIsTheGap : Prop where
+  /-- Step 1: their functional equation is a mirror. -/
+  mirror : ∀ s : ℂ, completedRiemannZeta (1 - s) = completedRiemannZeta s
+  /-- Step 3: the empty centre of the cadastre. -/
+  empty_centre : ¬ ∃ x : ℕ, x + x = 9
+  /-- Step 3: writing 9 as 0 gives the mirror a fixed point, the 0. -/
+  nine_written_zero : ∀ a : ZMod 9, -a = a ↔ a = 0
+  /-- Step 3: the 3-6-9 axis becomes 0-3-6; the 6 loses the centre. -/
+  axis_lost : (({3, 6, 9} : Finset (ZMod 9)) = {0, 3, 6}) ∧ (0 + 6) / 2 = 3
+  /-- Step 4: killing the closure puts the zeros of the factor on one line. -/
+  closure_killed : ∀ s : ℂ, (1:ℂ) - (9:ℂ) ^ (-s) = 0 → s.re = 0
+  /-- Step 6: their zeros are those of a compensated block. -/
+  compensated_block : ∀ s : ℂ, s.re ≠ 1 →
     (riemannZeta s = 0 ↔ ZMod.LFunction Riemann6.tour3 s = 0)
-  /-- Étape 7 : leur formule ne voit pas le 35. -/
-  passe_a_cote_du_35 : ArithmeticFunction.vonMangoldt 35 = 0
-  /-- Étape 9 : la somme des uns rendue à −1/2. -/
-  somme_des_uns : riemannZeta 0 = -1 / 2
-  /-- Étape 10 : le zéro d'une paire est son centre vide. -/
-  zero_de_la_paire : ∀ x : ℝ, x - (9 - x) = 0 ↔ x = 9 / 2
-  /-- Étape 11 : leur énoncé est une lecture depuis le centre 4,5 ramené sur 9. -/
-  lue_depuis_le_centre : RiemannHypothesis ↔
+  /-- Step 7: their formula does not see the 35. -/
+  misses_35 : ArithmeticFunction.vonMangoldt 35 = 0
+  /-- Step 9: the sum of ones returned as −1/2. -/
+  sum_of_ones : riemannZeta 0 = -1 / 2
+  /-- Step 10: the zero of a pair is its empty centre. -/
+  zero_of_the_pair : ∀ x : ℝ, x - (9 - x) = 0 ↔ x = 9 / 2
+  /-- Step 11: their statement is a reading from the centre 4.5 brought back onto 9. -/
+  read_from_the_centre : RiemannHypothesis ↔
     ∀ s : ℂ, riemannZeta s = 0 → (¬ ∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → 9 * s.re = 9 / 2
-  /-- Étape 21 : la soustraction trinitaire sépare l'axe et rend le battement 24. -/
-  separation_axe : ∀ k : ℚ, Riemann20.F (3 * k) - 27 * Riemann20.F k = 24 * k
-  /-- Étape 22 : Pascal porte 35 aux deux places centrales de la ligne à huit positions. -/
+  /-- Step 21: the trinitarian subtraction separates the axis and returns the beat 24. -/
+  axis_separation : ∀ k : ℚ, Riemann20.F (3 * k) - 27 * Riemann20.F k = 24 * k
+  /-- Step 22: Pascal carries 35 at the two central places of the row with eight positions. -/
   pascal_35 : Nat.choose 7 3 = 35 ∧ Nat.choose 7 4 = 35
-  /-- Étape 22 : le battement 24 sur les deux rails. -/
-  battement_24 : ∀ k : ℤ, (∃ t : ℤ, (6 * k + 1) ^ 2 = 24 * t + 1) ∧ (∃ t : ℤ, (6 * k - 1) ^ 2 = 24 * t + 1)
-  /-- Étape 24 : le pivot 189. -/
+  /-- Step 22: the beat 24 on the two rails. -/
+  beat_24 : ∀ k : ℤ, (∃ t : ℤ, (6 * k + 1) ^ 2 = 24 * t + 1) ∧ (∃ t : ℤ, (6 * k - 1) ^ 2 = 24 * t + 1)
+  /-- Step 24: the pivot 189. -/
   pivot_189 : (4 : ℕ) ^ 3 + 5 ^ 3 = 189 ∧ 189 = 7 * 27
-  /-- Étape 24 : le centre 9/2 est le seul équilibre des cubes de la paire. -/
-  centre_des_cubes : ∀ a : ℝ, a ^ 3 + (9 - a) ^ 3 = 729 / 4 ↔ a = 9 / 2
-  /-- Étape 25 : la frontière 385 dans le tour 18 480. -/
-  fondation_385 : (24 : ℕ) * 35 * 11 = 9240 ∧ 2 * 24 * 385 = 18480
-  /-- Étape 26 : leur double lecture ne rend pas le nombre. -/
-  aucune_restitution : ∀ g : ℤ × ℝ → ℕ, ¬ (∀ n, g (Riemann26.lecture n) = n)
-  /-- Étape 27 : la fibre de von Mangoldt au-dessus de 0 est infinie. -/
-  fibre_infinie : {n : ℕ | ArithmeticFunction.vonMangoldt n = 0}.Infinite
-  /-- Étape 28 : la compensation de 385 suit la ligne 3 de Pascal. -/
+  /-- Step 24: the centre 9/2 is the only balance of the cubes of the pair. -/
+  centre_of_cubes : ∀ a : ℝ, a ^ 3 + (9 - a) ^ 3 = 729 / 4 ↔ a = 9 / 2
+  /-- Step 25: the frontier 385 in the block 18 480. -/
+  foundation_385 : (24 : ℕ) * 35 * 11 = 9240 ∧ 2 * 24 * 385 = 18480
+  /-- Step 26: their double reading does not return the number. -/
+  no_restitution : ∀ g : ℤ × ℝ → ℕ, ¬ (∀ n, g (Riemann26.reading n) = n)
+  /-- Step 27: the von Mangoldt fibre above 0 is infinite. -/
+  infinite_fibre : {n : ℕ | ArithmeticFunction.vonMangoldt n = 0}.Infinite
+  /-- Step 28: the compensation of 385 follows Pascal row 3. -/
   compensation_385 : (1 : ℤ) - 3 + 3 - 1 = 0 ∧ ∑ d ∈ (385 : ℕ).divisors, (μ d : ℤ) = 0
-  /-- Étape 28 : la compensation ne lit pas les exposants. -/
-  puissances_non_distinguees : ∀ a b : ℕ, 1 ≤ a → 1 ≤ b →
+  /-- Step 28: the compensation does not read the exponents. -/
+  powers_not_distinguished : ∀ a b : ℕ, 1 ≤ a → 1 ≤ b →
     ∑ d ∈ (5 ^ a * 7 ^ b).divisors, (μ d : ℤ) = ∑ d ∈ (35 : ℕ).divisors, (μ d : ℤ)
-  /-- Étape 29 : en s = 0, chaque facteur d'Euler s'annule ; le miroir reste. -/
-  genealogie_et_prolongement :
+  /-- Step 29: at s = 0, every Euler factor vanishes; the mirror remains. -/
+  genealogy_and_continuation :
     (∀ p : Nat.Primes, (1 : ℂ) - (p : ℂ) ^ (-(0 : ℂ)) = 0) ∧ riemannZeta 0 = -1 / 2 ∧
     (∀ s : ℂ, completedRiemannZeta (1 - s) = completedRiemannZeta s)
-  /-- Étape 30 : tout zéro de leur zêta est un point où la somme des places n'existe pas. -/
-  zeros_dans_le_prolongement : ∀ s : ℂ, riemannZeta s = 0 →
+  /-- Step 30: every zero of their zeta is a point where the sum of the places does not exist. -/
+  zeros_in_the_continuation : ∀ s : ℂ, riemannZeta s = 0 →
     s.re < 1 ∧ ¬ LSeriesSummable 1 s ∧ LSeries 1 s = 0
-  /-- Étape 31 : la convention de l'outil n'est pas la cause des zéros du prolongement. -/
-  convention_n_est_pas_la_cause : ∃ s : ℂ, LSeries 1 s = 0 ∧ riemannZeta s ≠ 0
-  /-- Étape 32 : le 1 est le 6 effacé ; le facteur du 6 ne s'annule que sur Re s = 1. -/
-  six_efface_en_un : (6 : ℂ) ^ ((1 : ℂ) - 1) = 1 ∧
+  /-- Step 31: the convention of the tool is not the cause of the zeros of the continuation. -/
+  convention_is_not_the_cause : ∃ s : ℂ, LSeries 1 s = 0 ∧ riemannZeta s ≠ 0
+  /-- Step 32: the 1 is the erased 6; the factor of the 6 vanishes only on Re s = 1. -/
+  six_erased_into_one : (6 : ℂ) ^ ((1 : ℂ) - 1) = 1 ∧
     ∀ s : ℂ, (1 : ℂ) - (6 : ℂ) ^ (1 - s) = 0 → s.re = 1
-  /-- Étape 32 : quand le 6 garde sa clôture, il n'y a pas de pôle. -/
-  tour6_sans_pole : Differentiable ℂ (ZMod.LFunction Riemann32.tour6)
-  /-- Étape 32 : le siège : analytique hors du 1, toute la divergence au 1, résidu 1. -/
-  siege : AnalyticOnNhd ℂ riemannZeta {1}ᶜ ∧
+  /-- Step 32: when the 6 keeps its closure, there is no pole. -/
+  tour6_without_pole : Differentiable ℂ (ZMod.LFunction Riemann32.tour6)
+  /-- Step 32: the seat: analytic off 1, the whole divergence at 1, residue 1. -/
+  seat : AnalyticOnNhd ℂ riemannZeta {1}ᶜ ∧
     Tendsto (fun s => (s - 1) * riemannZeta s) (𝓝[≠] 1) (𝓝 1)
 
-/-- L'assemblage : chaque champ est un théorème déjà démontré. -/
-theorem le_prolongement_est_le_gap : LeProlongementEstLeGap where
-  miroir := Riemann1.leur_miroir
-  centre_vide := Riemann3.centre_vide
-  neuf_ecrit_zero := Riemann3.leur_miroir_a_un_point_fixe
-  axe_perdu := Riemann3.axe_ecrit_zero_trois_six
-  cloture_tuee := Riemann4.zeros_du_carre_tue
-  tour_compense := Riemann6.zeros_de_zeta_sont_zeros_du_tour
-  passe_a_cote_du_35 := Riemann7.leur_formule_ne_voit_pas_35
-  somme_des_uns := Riemann9.somme_des_uns
-  zero_de_la_paire := Riemann10.zero_de_la_paire
-  lue_depuis_le_centre := Riemann11.lue_depuis_le_centre
-  separation_axe := Riemann21.separation_axe
+/-- The assembly: every field is a theorem already proved. -/
+theorem the_continuation_is_the_gap : TheContinuationIsTheGap where
+  mirror := Riemann1.their_mirror
+  empty_centre := Riemann3.empty_centre
+  nine_written_zero := Riemann3.their_mirror_has_fixed_point
+  axis_lost := Riemann3.axis_written_zero_three_six
+  closure_killed := Riemann4.zeros_of_killed_square
+  compensated_block := Riemann6.zeta_zeros_iff_block_zeros
+  misses_35 := Riemann7.their_formula_misses_35
+  sum_of_ones := Riemann9.sum_of_ones
+  zero_of_the_pair := Riemann10.zero_of_the_pair
+  read_from_the_centre := Riemann11.read_from_the_centre
+  axis_separation := Riemann21.axis_separation
   pascal_35 := Riemann22.pascal_centre_35
-  battement_24 := Riemann22.battement_24
+  beat_24 := Riemann22.beat_24
   pivot_189 := Riemann24.pivot_189
-  centre_des_cubes := Riemann24.centre_unique
-  fondation_385 := Riemann25.fondation_385
-  aucune_restitution := Riemann26.aucune_restitution
-  fibre_infinie := Riemann27.fibre_infinie
+  centre_of_cubes := Riemann24.unique_centre
+  foundation_385 := Riemann25.foundation_385
+  no_restitution := Riemann26.no_restitution
+  infinite_fibre := Riemann27.infinite_fibre
   compensation_385 := Riemann28.compensation_385
-  puissances_non_distinguees := Riemann28.puissances_non_distinguees
-  genealogie_et_prolongement := Riemann29.genealogie_et_prolongement
-  zeros_dans_le_prolongement := fun _ h => Riemann30.les_zeros_sont_dans_le_prolongement h
-  convention_n_est_pas_la_cause := Riemann31.convention_n_est_pas_la_cause
-  six_efface_en_un := Riemann32.six_efface_en_un
-  tour6_sans_pole := Riemann32.tour6_compense
-  siege := Riemann32.siege_du_prolongement
+  powers_not_distinguished := Riemann28.powers_not_distinguished
+  genealogy_and_continuation := Riemann29.genealogy_and_continuation
+  zeros_in_the_continuation := fun _ h => Riemann30.zeros_are_in_the_continuation h
+  convention_is_not_the_cause := Riemann31.convention_is_not_the_cause
+  six_erased_into_one := Riemann32.six_erased_into_one
+  tour6_without_pole := Riemann32.tour6_compensated
+  seat := Riemann32.seat_of_continuation
+
+-- French names kept as aliases (cited in earlier documents).
+alias LeProlongementEstLeGap := TheContinuationIsTheGap
+alias le_prolongement_est_le_gap := the_continuation_is_the_gap
 
 end Bastos.ARC.Riemann33
 
-#print axioms Bastos.ARC.Riemann33.le_prolongement_est_le_gap
+#print axioms Bastos.ARC.Riemann33.the_continuation_is_the_gap
