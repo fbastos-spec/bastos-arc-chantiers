@@ -1,7 +1,13 @@
+/-
+Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
+Authors: Filipe Bastos
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+-/
 import Mathlib
 
 /-!
-# Étape 41 — The period-6 compensated series converges without continuation
+# Step 41 · The period-6 compensated series converges without continuation
 
 Weights of period 6: `w n = 1` if 6 does not divide `n`, `w n = -5` if it does. Each block of
 six consecutive integers sums to zero. Then:

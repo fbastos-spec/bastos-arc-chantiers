@@ -1,34 +1,40 @@
+/-
+Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
+Authors: Filipe Bastos
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+-/
 import Mathlib
 
 /-!
-# Étape 40 — Le monde de 6 : les quatre familles, le miroir, la puissance de 10
+# Step 40 · The world of 6: four classes, the mirror, powers of ten
 
-Volume 5, chapitre 12 : « les deux fondateurs, 2 et 3, créent le monde de 6 et n'y jouent
-jamais ». Sur chaque tour de 6, les places se rangent en quatre familles, qui sont les orbites
-du miroir x ↦ 6 − x : la paire 1-5 (les rails), la paire 2-4 (la famille du 2), le centre 3
-(la famille du 3) et la clôture 6 (l'axe). Elles comptent 2, 2, 1 et 1 places sur tout tour
-fermé, à toute échelle : la symétrie ne bouge jamais.
+On every block of six consecutive integers the places fall into four classes: places 1 and 5
+(the rails: integers prime to 6), places 2 and 4 (divisible by 2 only), place 3 (divisible by 3
+only) and place 6 (divisible by 6, the closure of the block). On T closed blocks they count
+2T, 2T, T and T places, at every scale. Each class is stable under the mirror x ↦ 6 − x of the
+places 1 to 5 (centre 3), the place 6 being the closure.
 
-Volume 4, Théorème 13 (la règle des miroirs) : pour tout générateur M étranger à 6, les
-adresses des deux rails sont conjuguées exactes, r₊ + r₋ ≡ 0 sur le tour de M.
+Mirror rule (ARC corpus, Volume 4, Theorem 13): for every M prime to 6, the two rail addresses
+of M are conjugate, r₊ + r₋ ≡ 0 on the block of M.
 
-Et toute puissance de 10 tombe à l'adresse 4 du tour de 6 : 10 = 6 + 4, et 4 × 10 = 40 = 6 × 6 + 4.
+Every power of 10 sits at place 4 of its block of six: 10 = 6 + 4.
 -/
 
 namespace Bastos.ARC.Riemann40
 
-/-- Les rails : la paire 1-5 du tour de 6. -/
+/-- The rails: places 1 and 5 of the block of six. -/
 abbrev rail (r : ℕ) : Prop := r = 1 ∨ r = 5
-/-- La famille du 2 : la paire 2-4 du tour de 6. -/
-abbrev deux (r : ℕ) : Prop := r = 2 ∨ r = 4
-/-- La famille du 3 : le centre du tour de 6. -/
-abbrev trois (r : ℕ) : Prop := r = 3
-/-- L'axe : la clôture du tour de 6 (la place 6, écrite 0 par le reste). -/
-abbrev axe (r : ℕ) : Prop := r = 0
+/-- Class of 2: places 2 and 4. -/
+abbrev two (r : ℕ) : Prop := r = 2 ∨ r = 4
+/-- Class of 3: place 3, the centre. -/
+abbrev three (r : ℕ) : Prop := r = 3
+/-- The axis: place 6, the closure of the block (written 0 by the residue). -/
+abbrev axis (r : ℕ) : Prop := r = 0
 
-/-- **Le compte par tour.** Pour toute famille de places du tour de 6, le compte sur T tours
-fermés (les nombres 1 à 6T) est T fois le compte sur un seul tour. -/
-theorem compte_par_tour (p : ℕ → Prop) [DecidablePred p] (T : ℕ) :
+/-- **Count per block.** For any class of places, the count on T closed blocks (the integers
+1 to 6T) is T times the count on one block. -/
+theorem count_per_block (p : ℕ → Prop) [DecidablePred p] (T : ℕ) :
     Nat.count (fun n => p ((n + 1) % 6)) (6 * T) =
       Nat.count (fun n => p ((n + 1) % 6)) 6 * T := by
   induction T with
@@ -39,43 +45,42 @@ theorem compte_par_tour (p : ℕ → Prop) [DecidablePred p] (T : ℕ) :
     simp only [h]
     ring
 
-/-- **Les quatre familles ne bougent jamais.** Sur T tours fermés du monde de 6 : 2T places
-de rail, 2T de la famille du 2, T de la famille du 3, T de l'axe. -/
-theorem quatre_familles_par_tour (T : ℕ) :
+/-- **The four classes do not move.** On T closed blocks: 2T places on the rails, 2T in the
+class of 2, T in the class of 3, T on the axis. -/
+theorem four_classes_per_block (T : ℕ) :
     Nat.count (fun n => rail ((n + 1) % 6)) (6 * T) = 2 * T ∧
-    Nat.count (fun n => deux ((n + 1) % 6)) (6 * T) = 2 * T ∧
-    Nat.count (fun n => trois ((n + 1) % 6)) (6 * T) = T ∧
-    Nat.count (fun n => axe ((n + 1) % 6)) (6 * T) = T := by
+    Nat.count (fun n => two ((n + 1) % 6)) (6 * T) = 2 * T ∧
+    Nat.count (fun n => three ((n + 1) % 6)) (6 * T) = T ∧
+    Nat.count (fun n => axis ((n + 1) % 6)) (6 * T) = T := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [compte_par_tour rail T]
+  · rw [count_per_block rail T]
     have h : Nat.count (fun n => rail ((n + 1) % 6)) 6 = 2 := by
       first | decide | rfl | simp [Nat.count_succ]
     rw [h]
-  · rw [compte_par_tour deux T]
-    have h : Nat.count (fun n => deux ((n + 1) % 6)) 6 = 2 := by
+  · rw [count_per_block two T]
+    have h : Nat.count (fun n => two ((n + 1) % 6)) 6 = 2 := by
       first | decide | rfl | simp [Nat.count_succ]
     rw [h]
-  · rw [compte_par_tour trois T]
-    have h : Nat.count (fun n => trois ((n + 1) % 6)) 6 = 1 := by
+  · rw [count_per_block three T]
+    have h : Nat.count (fun n => three ((n + 1) % 6)) 6 = 1 := by
       first | decide | rfl | simp [Nat.count_succ]
     rw [h, one_mul]
-  · rw [compte_par_tour axe T]
-    have h : Nat.count (fun n => axe ((n + 1) % 6)) 6 = 1 := by
+  · rw [count_per_block axis T]
+    have h : Nat.count (fun n => axis ((n + 1) % 6)) 6 = 1 := by
       first | decide | rfl | simp [Nat.count_succ]
     rw [h, one_mul]
 
-/-- **Le miroir du tour de 6.** x et 6 − x sont dans la même famille : la paire 1-5 et la paire
-2-4 s'échangent en elles-mêmes, le centre 3 et la clôture 6 sont leurs propres reflets. -/
-theorem familles_sont_les_orbites_du_miroir (x : ℕ) (hx : 1 ≤ x ∧ x ≤ 6) :
-    (rail (x % 6) ↔ rail ((6 - x) % 6)) ∧ (deux (x % 6) ↔ deux ((6 - x) % 6)) ∧
-    (trois (x % 6) ↔ trois ((6 - x) % 6)) ∧ (axe (x % 6) ↔ axe ((6 - x) % 6)) := by
+/-- **The mirror of the block of six.** x and 6 − x lie in the same class: places 1 and 5, and
+places 2 and 4, are exchanged; the centre 3 and the closure 6 are their own images. -/
+theorem classes_stable_under_mirror (x : ℕ) (hx : 1 ≤ x ∧ x ≤ 6) :
+    (rail (x % 6) ↔ rail ((6 - x) % 6)) ∧ (two (x % 6) ↔ two ((6 - x) % 6)) ∧
+    (three (x % 6) ↔ three ((6 - x) % 6)) ∧ (axis (x % 6) ↔ axis ((6 - x) % 6)) := by
   obtain ⟨h1, h6⟩ := hx
   interval_cases x <;> decide
 
-/-- **La règle des miroirs** (Volume 4, Théorème 13). Pour tout générateur M étranger à 6,
-si M tombe à l'adresse a sur le rail du 7 (M divise 6a + 1) et à l'adresse b sur le rail du 5
-(M divise 6b − 1), alors les deux adresses sont conjuguées : M divise a + b. -/
-theorem regle_des_miroirs (M a b : ℤ) (hM : IsCoprime M 6)
+/-- **Mirror rule** (Volume 4, Theorem 13). For every M prime to 6, if M divides 6a + 1 and
+6b − 1, then M divides a + b: the two rail addresses are conjugate. -/
+theorem mirror_rule (M a b : ℤ) (hM : IsCoprime M 6)
     (ha : M ∣ 6 * a + 1) (hb : M ∣ 6 * b - 1) : M ∣ a + b := by
   have h : M ∣ 6 * (a + b) := by
     have e : 6 * a + 1 + (6 * b - 1) = 6 * (a + b) := by ring
@@ -83,25 +88,32 @@ theorem regle_des_miroirs (M a b : ℤ) (hM : IsCoprime M 6)
     exact dvd_add ha hb
   exact hM.dvd_of_dvd_mul_left h
 
-/-- La règle des miroirs sur le premier joint : 35 tombe à l'adresse 29 sur le rail du 7
-(6 × 29 + 1 = 175 = 5 × 35) et à l'adresse 6 sur le rail du 5 (6 × 6 − 1 = 35) ; 29 + 6 = 35. -/
-theorem miroir_du_35 :
+/-- The mirror rule on 35: 35 divides 6 × 29 + 1 = 175 and 6 × 6 − 1 = 35, and 29 + 6 = 35. -/
+theorem mirror_of_35 :
     (35 : ℤ) ∣ 6 * 29 + 1 ∧ (35 : ℤ) ∣ 6 * 6 - 1 ∧ (29 : ℤ) + 6 = 35 := by
   refine ⟨⟨5, by norm_num⟩, ⟨1, by norm_num⟩, by norm_num⟩
 
-/-- **Toute puissance de 10 tombe à l'adresse 4 du tour de 6.** -/
-theorem puissance_de_dix_adresse_quatre (k : ℕ) (hk : 1 ≤ k) : 10 ^ k % 6 = 4 := by
+/-- **Every power of 10 sits at place 4 of the block of six.** -/
+theorem power_of_ten_at_place_four (k : ℕ) (hk : 1 ≤ k) : 10 ^ k % 6 = 4 := by
   induction k, hk using Nat.le_induction with
   | base => norm_num
   | succ n _ ih =>
     rw [pow_succ, Nat.mul_mod, ih]
     all_goals norm_num
 
+-- French names kept as aliases (cited in earlier documents).
+alias compte_par_tour := count_per_block
+alias quatre_familles_par_tour := four_classes_per_block
+alias familles_sont_les_orbites_du_miroir := classes_stable_under_mirror
+alias regle_des_miroirs := mirror_rule
+alias miroir_du_35 := mirror_of_35
+alias puissance_de_dix_adresse_quatre := power_of_ten_at_place_four
+
 end Bastos.ARC.Riemann40
 
-#print axioms Bastos.ARC.Riemann40.compte_par_tour
-#print axioms Bastos.ARC.Riemann40.quatre_familles_par_tour
-#print axioms Bastos.ARC.Riemann40.familles_sont_les_orbites_du_miroir
-#print axioms Bastos.ARC.Riemann40.regle_des_miroirs
-#print axioms Bastos.ARC.Riemann40.miroir_du_35
-#print axioms Bastos.ARC.Riemann40.puissance_de_dix_adresse_quatre
+#print axioms Bastos.ARC.Riemann40.count_per_block
+#print axioms Bastos.ARC.Riemann40.four_classes_per_block
+#print axioms Bastos.ARC.Riemann40.classes_stable_under_mirror
+#print axioms Bastos.ARC.Riemann40.mirror_rule
+#print axioms Bastos.ARC.Riemann40.mirror_of_35
+#print axioms Bastos.ARC.Riemann40.power_of_ten_at_place_four

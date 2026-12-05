@@ -1,7 +1,13 @@
+/-
+Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
+Authors: Filipe Bastos
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+-/
 import RiemannEtape44
 
 /-!
-# Étape 45 — In the whole strip, the convergent sum is their L-function
+# Step 45 · In the whole strip, the convergent sum is their L-function
 
 The limit `G s` of the period-6 compensated series (step 43) is a Mellin transform of a
 bounded step function, hence complex-differentiable on `Re s > 0`. It agrees with

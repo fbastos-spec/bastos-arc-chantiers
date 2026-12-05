@@ -1,8 +1,14 @@
+/-
+Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
+Authors: Filipe Bastos
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+-/
 import RiemannEtape43
 import RiemannEtape32
 
 /-!
-# Étape 44 — Where the plain sum exists, the limit is their L-function
+# Step 44 · Where the plain sum exists, the limit is their L-function
 
 For `Re s > 1`, the limit `G s` of the period-6 compensated series (step 43) is the
 absolutely convergent Dirichlet series `∑ c(n) n^(-s)`, and that series is Mathlib's

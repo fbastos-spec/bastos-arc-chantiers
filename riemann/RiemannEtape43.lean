@@ -1,7 +1,13 @@
+/-
+Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
+Authors: Filipe Bastos
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+-/
 import RiemannEtape42
 
 /-!
-# Étape 43 — The limit of the compensated series, written as an integral
+# Step 43 · The limit of the compensated series, written as an integral
 
 Step 42 proved that the partial sums of the period-6 compensated series converge for every
 complex `s` with `0 < Re s`. Here the limit is written explicitly (Abel summation):
