@@ -38,10 +38,10 @@ theorem compte_jusqu_a_6T_plus_4 (T : ℕ) :
       show 6 * T + 3 = 6 * T + 2 + 1 from rfl, Nat.count_succ,
       show 6 * T + 2 = 6 * T + 1 + 1 from rfl, Nat.count_succ, Nat.count_succ]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [e, h1]; simp only [m0, m1, m2, m3]; simp; try omega
-  · rw [e, h2]; simp only [m0, m1, m2, m3]; simp; try omega
-  · rw [e, h3]; simp only [m0, m1, m2, m3]; simp; try omega
-  · rw [e, h4]; simp only [m0, m1, m2, m3]; simp; try omega
+  · rw [e, h1]; simp only [m0, m1, m2, m3, rail, deux, trois, axe]; split_ifs <;> omega
+  · rw [e, h2]; simp only [m0, m1, m2, m3, rail, deux, trois, axe]; split_ifs <;> omega
+  · rw [e, h3]; simp only [m0, m1, m2, m3, rail, deux, trois, axe]; split_ifs <;> omega
+  · rw [e, h4]; simp only [m0, m1, m2, m3, rail, deux, trois, axe]; split_ifs <;> omega
 
 /-- (b) Toute puissance de 10 est 6T + 4. -/
 theorem puissances_de_dix (k : ℕ) (hk : 1 ≤ k) : ∃ T, 10 ^ k = 6 * T + 4 := by
