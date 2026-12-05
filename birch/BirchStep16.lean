@@ -41,7 +41,7 @@ open Filter Topology
 noncomputable def reading (W : WeierstrassCurve ℤ) (X : ℝ) : ℝ :=
   (Set.ncard {P : WeierstrassCurve.Affine.Point (W.map (Int.castRingHom ℚ)) |
     ∃ (x y : ℚ) (h : WeierstrassCurve.Affine.Nonsingular (W.map (Int.castRingHom ℚ)) x y),
-      P = WeierstrassCurve.Affine.Point.some h ∧
+      P = WeierstrassCurve.Affine.Point.some x y h ∧
         ((|x.num| : ℤ) : ℝ) ≤ X ∧ ((x.den : ℕ) : ℝ) ≤ X} : ℝ) + 1
 
 /-- (b) The reading is never zero. -/
