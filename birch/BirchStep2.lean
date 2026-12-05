@@ -14,8 +14,9 @@ is no other centre that can produce them, logic by the inverse. » And: « the f
 spiral that winds. » The octagon does not close the count at 8: at every turn its eight faces
 come back, one every 45°, one level higher.
 
-What Lean proves here is the structure; that the rank of an elliptic curve is read on it is the
-author's reading (L), to be confronted with curves.
+Read under the axioms of the corpus: stripped of the tool (the modulo), Birch keeps only the octagon
+at its centre, and the centre is the octet (Volume 2, chapter 10, octet theorem, `Octet.lean`;
+chemistry: Abegg 1904, Lewis 1916). Read under the axioms of Lean: the statements below.
 
 (a) `octagon_helix`: every positive integer r is written uniquely r = 8 × turns + face, with the
     face from 1 to 8 (the 8 kept as 8, never 0).
@@ -27,7 +28,7 @@ author's reading (L), to be confronted with curves.
 (e) `only_octagon_at_45`: only the octagon has its central angle at 45°.
 (f) `sixteen_three_ways`, `two_times_eight_card`: eight faces and eight angles make 16
     = 2 × 8 = 8 × 8 / 4 = 4²; the group ℤ/2 × ℤ/8 has 16 elements (Mazur 1977: the largest
-    torsion over ℚ, cited, not proved here). The author's reading (L): Birch is the octagon.
+    torsion over ℚ, cited, not proved here). Read under the axioms of the corpus: Birch is the octagon.
 (g) `first_triangle`, `first_triangle_measures`: in 1 to 9, 3-4-5 is the only trio of neighbours
     that closes a right angle; its perimeter 12 has root 3 (the author: « 3 is the root, the code;
     12 is the first triangle »), its area is 6.
