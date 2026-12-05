@@ -41,7 +41,7 @@ def mirror (s : ℂ) : ℂ := 2 - s
 
 /-- (a) The mirror fixes the real part exactly on Re s = 1. -/
 theorem mirror_fixes_re_one (s : ℂ) : (mirror s).re = s.re ↔ s.re = 1 := by
-  simp [mirror]; constructor <;> intro h <;> linarith
+  simp [mirror]
 
 /-- (b) A zero calls its mirror, for any nonzero sign ε. -/
 theorem zero_calls_its_mirror (Λ : ℂ → ℂ) (ε : ℂ) (hε : ε ≠ 0)
