@@ -24,6 +24,14 @@ author's reading (L), to be confronted with curves.
     the pair of the bottleneck (arithmetic only).
 (d) `rotation_single_centre`: a rotation by 45° about a point c fixes c and nothing else: no other
     centre produces the eight faces.
+(e) `only_octagon_at_45`: only the octagon has its central angle at 45°.
+(f) `sixteen_three_ways`, `two_times_eight_card`: eight faces and eight angles make 16
+    = 2 × 8 = 8 × 8 / 4 = 4²; the group ℤ/2 × ℤ/8 has 16 elements (Mazur 1977: the largest
+    torsion over ℚ, cited, not proved here). The author's reading (L): Birch is the octagon.
+(g) `first_triangle`, `first_triangle_measures`: in 1 to 9, 3-4-5 is the only trio of neighbours
+    that closes a right angle; its perimeter 12 has root 3 (the author: « 3 is the root, the code;
+    12 is the first triangle »), its area is 6.
+(h) `six_on_its_curve`: 6, the first congruent number, is the point (12, 36) of y² = x³ − 36x.
 -/
 
 namespace Bastos.ARC.Birch2
@@ -77,9 +85,44 @@ theorem rotation_single_centre (c z : ℂ) :
     · exact sub_eq_zero.mp h1
   · rintro rfl; simp
 
+/-! ## The octagon alone, its sixteen, and the first triangle -/
+
+/-- (e) Only the octagon has its central angle at 45°: 360 = 45 × n exactly when n = 8. -/
+theorem only_octagon_at_45 (n : ℕ) : 360 = 45 * n ↔ n = 8 := by omega
+
+/-- (f) Eight faces and eight angles: 8 + 8 = 16, written three ways: 2 × 8, 8 × 8 / 4, 4². -/
+theorem sixteen_three_ways : 8 + 8 = 16 ∧ 2 * 8 = 16 ∧ 8 * 8 / 4 = 16 ∧ 4 ^ 2 = 16 := by norm_num
+
+/-- (f) The group ℤ/2 × ℤ/8 has exactly 16 elements. By Mazur's theorem (1977, cited as a fact,
+    not proved here), it is the largest torsion of an elliptic curve over ℚ. -/
+theorem two_times_eight_card : Fintype.card (ZMod 2 × ZMod 8) = 16 := by
+  simp [Fintype.card_prod, ZMod.card]
+
+/-- (g) In 1 2 3 4 5 6 7 8 9, among the seven trios of neighbours, only 3-4-5 closes a right angle. -/
+theorem first_triangle (a : ℕ) (h1 : 1 ≤ a) (h7 : a ≤ 7) :
+    a ^ 2 + (a + 1) ^ 2 = (a + 2) ^ 2 ↔ a = 3 := by
+  interval_cases a <;> decide
+
+/-- The digital root, with 9 kept as 9. -/
+def droot (n : ℕ) : ℕ := if n % 9 = 0 then 9 else n % 9
+
+/-- (g) The first triangle: its perimeter is 12, of root 3; its area is 6; the perimeter is
+    twice the area. -/
+theorem first_triangle_measures :
+    3 + 4 + 5 = 12 ∧ droot 12 = 3 ∧ 3 * 4 / 2 = 6 ∧ 12 = 2 * 6 := by decide
+
+/-- (h) The first congruent number: the triangle 3-4-5 is the point (12, 36) of their curve
+    y² = x³ − 36 x (the curve of n = 6). -/
+theorem six_on_its_curve : (36 : ℤ) ^ 2 = 12 ^ 3 - 36 * 12 := by norm_num
+
 end Bastos.ARC.Birch2
 
 #print axioms Bastos.ARC.Birch2.octagon_helix
 #print axioms Bastos.ARC.Birch2.octagon_helix_unique
 #print axioms Bastos.ARC.Birch2.records_on_the_bottleneck
 #print axioms Bastos.ARC.Birch2.rotation_single_centre
+#print axioms Bastos.ARC.Birch2.only_octagon_at_45
+#print axioms Bastos.ARC.Birch2.two_times_eight_card
+#print axioms Bastos.ARC.Birch2.first_triangle
+#print axioms Bastos.ARC.Birch2.first_triangle_measures
+#print axioms Bastos.ARC.Birch2.six_on_its_curve
