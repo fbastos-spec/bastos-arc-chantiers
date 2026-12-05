@@ -32,7 +32,7 @@ chemistry: Abegg 1904, Lewis 1916). Read under the axioms of Lean: the statement
 (g) `first_triangle`, `first_triangle_measures`: in 1 to 9, 3-4-5 is the only trio of neighbours
     that closes a right angle; its perimeter 12 has root 3 (the author: « 3 is the root, the code;
     12 is the first triangle »), its area is 6.
-(h) `six_on_its_curve`: 6, the first congruent number, is the point (12, 36) of y² = x³ − 36x.
+(h) `six_on_its_curve`: the triangle 3-4-5, of area 6 (the first with consecutive integer sides; 5 is already congruent), is the point (12, 36) of y² = x³ − 36x.
 -/
 
 namespace Bastos.ARC.Birch2
