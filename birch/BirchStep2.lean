@@ -112,7 +112,7 @@ def droot (n : ℕ) : ℕ := if n % 9 = 0 then 9 else n % 9
 theorem first_triangle_measures :
     3 + 4 + 5 = 12 ∧ droot 12 = 3 ∧ 3 * 4 / 2 = 6 ∧ 12 = 2 * 6 := by decide
 
-/-- (h) The first congruent number: the triangle 3-4-5 is the point (12, 36) of their curve
+/-- (h) The first triangle with consecutive integer sides, 3-4-5, of area 6, is the point (12, 36) of the curve
     y² = x³ − 36 x (the curve of n = 6). -/
 theorem six_on_its_curve : (36 : ℤ) ^ 2 = 12 ^ 3 - 36 * 12 := by norm_num
 
