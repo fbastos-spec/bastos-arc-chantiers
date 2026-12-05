@@ -41,13 +41,14 @@ def mirror (s : ℂ) : ℂ := 2 - s
 
 /-- (a) The mirror fixes the real part exactly on Re s = 1. -/
 theorem mirror_fixes_re_one (s : ℂ) : (mirror s).re = s.re ↔ s.re = 1 := by
-  simp [mirror]
+  have h : (mirror s).re = 2 - s.re := by simp [mirror]
+  rw [h]; constructor <;> intro h' <;> linarith
 
 /-- (b) A zero calls its mirror, for any nonzero sign ε. -/
 theorem zero_calls_its_mirror (Λ : ℂ → ℂ) (ε : ℂ) (hε : ε ≠ 0)
     (hfe : ∀ s, Λ (2 - s) = ε * Λ s) (s : ℂ) :
     (Λ s = 0 ↔ Λ (mirror s) = 0) ∧ (s + mirror s) / 2 = 1 := by
-  refine ⟨?_, by simp [mirror]; ring⟩
+  refine ⟨?_, by simp only [mirror]; ring⟩
   simp only [mirror, hfe s, mul_eq_zero, hε, false_or]
 
 /-- (c) With root number −1, the centre is a zero by the sign alone. -/
