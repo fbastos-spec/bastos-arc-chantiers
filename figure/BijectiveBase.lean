@@ -15,6 +15,9 @@ kept as b. This is the classical bijective (or zeroless) numeration (Foster, 194
 Mathlib's `Nat.digits` uses the digits 0 to b − 1 instead. The case b = 9 is the base 1-9 of the
 ARC corpus (`Bastos.ARC.Base19`), where 10 = 1 + 9 × 1 is written 1, 1.
 
+The construction follows Euclid, *Elements* VII.1–2: when b measures n, the last digit is b;
+no zero is written. (Added 5 December 2026.)
+
 * `BijectiveBase.value_digits`: the writing gives the number back.
 * `BijectiveBase.digits_valid`: every digit lies between 1 and b.
 * `BijectiveBase.writing_unique`: two writings with digits 1 to b of the same number coincide.
@@ -25,7 +28,7 @@ namespace Bastos.ARC.BijectiveBase
 
 variable {b : ℕ}
 
-/-- The last digit, from 1 to b: the remainder, with b kept as b. -/
+/-- The last digit, from 1 to b: when b measures n, the digit is b, never 0. -/
 def lastDigit (b n : ℕ) : ℕ := if n % b = 0 then b else n % b
 
 /-- The value of a writing in base b, lowest place first. -/
