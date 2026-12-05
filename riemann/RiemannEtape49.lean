@@ -41,12 +41,12 @@ noncomputable def rails35 : ZMod 210 → ℂ := fun j => rails210 j - 35 * touch
 /-- (a) Les rails au niveau 210 sont les rails du tour de 6. -/
 theorem rails_au_niveau_210 (s : ℂ) (hs : s ≠ 1) :
     ZMod.LFunction rails210 s = ZMod.LFunction rails6 s := by
-  have hf : AnalyticOnNhd ℂ (ZMod.LFunction rails210) {1}ᶜ :=
-    (fun z hz => (ZMod.differentiableAt_LFunction rails210 z (Or.inl hz)).differentiableWithinAt :
-      DifferentiableOn ℂ (ZMod.LFunction rails210) {1}ᶜ).analyticOnNhd isOpen_compl_singleton
-  have hg : AnalyticOnNhd ℂ (ZMod.LFunction rails6) {1}ᶜ :=
-    (fun z hz => (ZMod.differentiableAt_LFunction rails6 z (Or.inl hz)).differentiableWithinAt :
-      DifferentiableOn ℂ (ZMod.LFunction rails6) {1}ᶜ).analyticOnNhd isOpen_compl_singleton
+  have hdf : DifferentiableOn ℂ (ZMod.LFunction rails210) {1}ᶜ :=
+    fun z hz => (ZMod.differentiableAt_LFunction rails210 z (Or.inl hz)).differentiableWithinAt
+  have hf : AnalyticOnNhd ℂ (ZMod.LFunction rails210) {1}ᶜ := hdf.analyticOnNhd isOpen_compl_singleton
+  have hdg : DifferentiableOn ℂ (ZMod.LFunction rails6) {1}ᶜ :=
+    fun z hz => (ZMod.differentiableAt_LFunction rails6 z (Or.inl hz)).differentiableWithinAt
+  have hg : AnalyticOnNhd ℂ (ZMod.LFunction rails6) {1}ᶜ := hdg.analyticOnNhd isOpen_compl_singleton
   have hdemi : {z : ℂ | 1 < z.re} ∈ 𝓝 (2 : ℂ) :=
     (isOpen_lt continuous_const Complex.continuous_re).mem_nhds
       (show (1 : ℝ) < (2 : ℂ).re by norm_num)
