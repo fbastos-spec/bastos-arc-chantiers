@@ -18,30 +18,49 @@ namespace Bastos.ARC.Riemann50
 
 open Bastos.ARC.Riemann40
 
+/-- Le compte sur 1 … 6T + 4 : le tour ouvert (4 places) puis T tours relus depuis la place 5. -/
+theorem compte_6T4 (p : ℕ → Prop) [DecidablePred p] (T : ℕ) :
+    Nat.count (fun n => p ((n + 1) % 6)) (6 * T + 4) =
+      Nat.count (fun n => p ((n + 1) % 6)) 4 + Nat.count (fun k => p ((k + 5) % 6)) 6 * T := by
+  induction T with
+  | zero => simp
+  | succ T ih =>
+    have h : ∀ k, (6 * T + 4 + k + 1) % 6 = (k + 5) % 6 := fun k => by omega
+    rw [show 6 * (T + 1) + 4 = (6 * T + 4) + 6 by ring, Nat.count_add, ih]
+    simp only [h]
+    ring
+
 /-- (a) Les comptes sur 1 … 6T + 4. -/
 theorem compte_jusqu_a_6T_plus_4 (T : ℕ) :
     Nat.count (fun n => rail ((n + 1) % 6)) (6 * T + 4) = 2 * T + 1 ∧
     Nat.count (fun n => deux ((n + 1) % 6)) (6 * T + 4) = 2 * T + 2 ∧
     Nat.count (fun n => trois ((n + 1) % 6)) (6 * T + 4) = T + 1 ∧
     Nat.count (fun n => axe ((n + 1) % 6)) (6 * T + 4) = T := by
-  obtain ⟨h1, h2, h3, h4⟩ := quatre_familles_par_tour T
-  have m0 : (6 * T + 1) % 6 = 1 := by omega
-  have m1 : (6 * T + 1 + 1) % 6 = 2 := by omega
-  have m2 : (6 * T + 2 + 1) % 6 = 3 := by omega
-  have m3 : (6 * T + 3 + 1) % 6 = 4 := by omega
-  have e : ∀ (q : ℕ → Prop) [DecidablePred q],
-      Nat.count q (6 * T + 4) = Nat.count q (6 * T) + (if q (6 * T) then 1 else 0)
-        + (if q (6 * T + 1) then 1 else 0) + (if q (6 * T + 2) then 1 else 0)
-        + (if q (6 * T + 3) then 1 else 0) := by
-    intro q _
-    rw [show 6 * T + 4 = 6 * T + 3 + 1 from rfl, Nat.count_succ,
-      show 6 * T + 3 = 6 * T + 2 + 1 from rfl, Nat.count_succ,
-      show 6 * T + 2 = 6 * T + 1 + 1 from rfl, Nat.count_succ, Nat.count_succ]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [e, h1]; simp only [m0, m1, m2, m3, rail, deux, trois, axe]; split_ifs <;> omega
-  · rw [e, h2]; simp only [m0, m1, m2, m3, rail, deux, trois, axe]; split_ifs <;> omega
-  · rw [e, h3]; simp only [m0, m1, m2, m3, rail, deux, trois, axe]; split_ifs <;> omega
-  · rw [e, h4]; simp only [m0, m1, m2, m3, rail, deux, trois, axe]; split_ifs <;> omega
+  · rw [compte_6T4 rail T]
+    have a : Nat.count (fun n => rail ((n + 1) % 6)) 4 = 1 := by
+      first | decide | rfl | simp [Nat.count_succ]
+    have b : Nat.count (fun k => rail ((k + 5) % 6)) 6 = 2 := by
+      first | decide | rfl | simp [Nat.count_succ]
+    rw [a, b]; ring
+  · rw [compte_6T4 deux T]
+    have a : Nat.count (fun n => deux ((n + 1) % 6)) 4 = 2 := by
+      first | decide | rfl | simp [Nat.count_succ]
+    have b : Nat.count (fun k => deux ((k + 5) % 6)) 6 = 2 := by
+      first | decide | rfl | simp [Nat.count_succ]
+    rw [a, b]; ring
+  · rw [compte_6T4 trois T]
+    have a : Nat.count (fun n => trois ((n + 1) % 6)) 4 = 1 := by
+      first | decide | rfl | simp [Nat.count_succ]
+    have b : Nat.count (fun k => trois ((k + 5) % 6)) 6 = 1 := by
+      first | decide | rfl | simp [Nat.count_succ]
+    rw [a, b]; ring
+  · rw [compte_6T4 axe T]
+    have a : Nat.count (fun n => axe ((n + 1) % 6)) 4 = 0 := by
+      first | decide | rfl | simp [Nat.count_succ]
+    have b : Nat.count (fun k => axe ((k + 5) % 6)) 6 = 1 := by
+      first | decide | rfl | simp [Nat.count_succ]
+    rw [a, b]; ring
 
 /-- (b) Toute puissance de 10 est 6T + 4. -/
 theorem puissances_de_dix (k : ℕ) (hk : 1 ≤ k) : ∃ T, 10 ^ k = 6 * T + 4 := by
