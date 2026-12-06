@@ -3,6 +3,14 @@
 **Filipe Bastos** · ARC, Architecture of Relational Coherence · **[bastosfilipe.com](https://bastosfilipe.com)** · ORCID [0009-0003-6671-1323](https://orcid.org/0009-0003-6671-1323) · CC BY 4.0
 
 Lean 4 proofs on the Riemann zeta function read through the period-6 structure of the integers.
+
+**Thesis: the continuation is the gap.** The plain sum Σ n⁻ˢ never reaches a zero (step 30); outside its
+domain ζ is fixed by complex differentiability, not by a count (step 31). Once every block of six is closed
+on its sixth place, kept as 6 and not written 0 (step 52), a sum of integers reaches the whole strip and
+vanishes exactly where ζ does (steps 41–47). The question « where are the zeros? » was posed on an object
+from which the turn had been removed. Start with [*La marche*](https://bastosfilipe.com/arc/dossiers/lire/La_marche_v0_8/):
+three computations by hand, with the closure kept and with the closure written 0 (`figure/LaMarche.lean`).
+
 Lean 4.32.0, Mathlib `81a5d257` (base: `yang-mills-group/OpenAI-YM-20261028`, revision `3456e5e`);
 steps 36 and 37 (`riemann/leurs/`) compile on the objects of the Alpöge–Sernau proof
 (`lsernau/grh-lean`, revision `72fead1`, Lean 4.35.0). No `sorry`; the only axioms are
@@ -13,6 +21,7 @@ steps 36 and 37 (`riemann/leurs/`) compile on the objects of the Alpöge–Serna
 The integers fall, on every block of six, into four classes by their relation to 2 and 3:
 A (neither 2 nor 3 divides n: places 1 and 5), B (2 only: 2 and 4), C (3 only: 3), D (both: 6).
 
+- **Step 52** · The axis is the address 6, not their 0: the four classes are defined on the address (`figure/Adresse.lean`, no modulo, no Mathlib); a number is on the axis exactly when the residue writes 0; on the axis the count of turns differs (12 is one turn and the place 6; the residue writes two turns and 0) · `Riemann52.the_axis_is_what_they_write_zero`
 - **Step 40** · On 1…6T the counts are exactly 2T, 2T, T, T at every scale; every power of 10 sits at place 4 · `Riemann40.four_classes_per_block`
 - **Step 50** · On 1…6T + 4 the counts are 2T + 1, 2T + 2, T + 1, T (hence 33…32, 33…33, 16…66, 16…66 from 4 to 10ᵏ) · `Riemann50.count_up_to_6T_plus_4`
 - **Step 47** · The compensation is the count: A + B + C = 5 × D on every block · `Riemann47.compensation_is_class_count`
@@ -25,7 +34,10 @@ A (neither 2 nor 3 divides n: places 1 and 5), B (2 only: 2 and 4), C (3 only: 3
 - **Steps 7, 26, 30, 31** · What the received tools discard: Λ(35) = 0; (μ, Λ) does not separate 35ʳ⁺² from 55ʳ⁺²; the plain sum Σ n⁻ˢ never reaches a zero; outside its domain ζ is fixed by complex differentiability
 - **Steps 36–37** (`riemann/leurs/`) · On the objects of their proof: their summation class sits at place 1 of the blocks of 6 and 24; their weight vanishes on products of distinct primes and on the squares that return to the class; products built on 5, 7 or 11 never enter it
 
-The location of the zeros on Re s = ½ is not redone here: it is the object of Alpöge's proof (announced 20 November 2026, certified in Lean on 21 November 2026).
+This repository does not state that the zeros lie on Re s = ½, and it does not state the contrary. Alpöge's proof
+(announced 20 November 2026, certified in Lean on 21 November 2026) certifies that statement inside the
+construction, the continuation. Steps 36–37 compile, on its own code, that it is written with the same cuts
+that posed the question. What is asked of the reader is a count, not an agreement.
 
 ## Reproduce
 
@@ -41,9 +53,9 @@ The same check runs on every push (GitHub Actions, `riemann.yml`; `riemann-leurs
 
 ## Documents
 
-- *La fonction zêta de Riemann dans la bande critique* (v0.2): the proof in the received language
-- *Riemann par le tour de 6* (v0.2): the same proof in the language of the ARC corpus
-- *L'énigme de Riemann fabriquée par l'outil* (v0.2): how each cut of the received tools posed the question
+- *La fonction zêta de Riemann dans la bande critique* (v0.4): the proof in the received language
+- *Riemann par le tour de 6* (v0.4): the same proof in the language of the ARC corpus
+- *L'énigme de Riemann fabriquée par l'outil* (v0.4): how each cut of the received tools posed the question
 
 ---
 
@@ -54,7 +66,10 @@ tour de six, les entiers se rangent en quatre familles (les rails 1 et 5, la fam
 l'axe 6), qui comptent 2T, 2T, T, T sur T tours, à toute échelle. Rendre à l'axe le poids des cinq autres
 places (2T + 2T + T = 5T) referme chaque tour : la somme refermée converge dans toute la bande et y a
 exactement les zéros de ζ, comme la famille des rails seule, refermée par 35. Les étapes ci-dessus sont
-toutes vertes ; la droite ½ est l'objet de la preuve d'Alpöge, que ce dépôt ne refait pas.
+toutes vertes. L'axe est l'adresse 6, gardée comme 6 et jamais écrite 0 (étape 52). Ce dépôt n'énonce pas que
+les zéros sont sur la droite ½, ni le contraire : la preuve d'Alpöge certifie cet énoncé dans la construction,
+le prolongement, et les étapes 36 et 37 compilent, sur son propre code, qu'elle est écrite avec les gestes
+qui avaient posé la question. Thèse : le prolongement est le gap.
 
 Idées, thèse et lectures : Filipe Bastos. Formalisation Lean et contrôles : avec Claude (Anthropic) et OpenAI Codex.
 
