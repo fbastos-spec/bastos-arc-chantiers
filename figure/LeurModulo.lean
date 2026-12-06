@@ -9,8 +9,9 @@ import Adresse
 /-!
 # Their modulo, named and measured against the address
 
-The corpus does not use the modulo (`Adresse.lean` is written without it). This file is the one
-place where it appears, under their name, as the object that is criticised. It states exactly
+The corpus does not use the modulo (`Adresse.lean` is written without it). This file is, with
+`LaMarche.lean`, the only place where it appears, under their name, as the object that is
+criticised. It states exactly
 what their two operations, `n % b` and `n / b`, do to the two coordinates of a number.
 
 Write n = b × turns + address, the address from 1 to b, the closure b kept as b.
