@@ -23,7 +23,13 @@ occupied, the label that comes back when the point does not, the closed point an
 point given one address, the zero put at the centre by the sign alone.
 
 The pair: on the counts the two sides sum to twice the empty centre and one side gives the
-other; the mirror of the heights has no fixed address.
+other; in the writing y² + y of the curve, the mirror of the heights has no fixed address.
+
+Dated correction, 6 December 2026 (after an outside reading). The field `on_their_own_curve` was
+stated for any field F; over a field without end Lean gives the count 0, and everything divides
+0: the statement said nothing there. It now asks for a finite count, and says that the count is
+not 0. Two fields are added so that the curve of step 5 is in the assembly with its two points:
+`closing_point_on_the_curve` and `turning_point_on_the_curve`; and two for steps 20 and 21.
 -/
 import Mathlib
 import Adresse
@@ -39,6 +45,8 @@ import BirchStep11
 import BirchStep13
 import BirchStep17
 import BirchStep18
+import BirchStep20
+import BirchStep21
 
 namespace Bastos.ARC.Birch19
 
@@ -61,9 +69,10 @@ structure TheCurveIsTheGap : Prop where
   /-- Step 7: the line of the inverse is the line of the point read backwards. -/
   point_with_its_inverse : ∀ (A : Type) [AddCommGroup A] (P : A) (n k : ℕ),
     k ≤ n → n • P = 0 → k • (-P) = (n - k) • P
-  /-- Step 7, on Mathlib's own Weierstrass curve: the turn of a point divides the count. -/
+  /-- Step 7, on Mathlib's own Weierstrass curve, when the count is finite (as over the field
+      with p elements): the count is not 0, and the turn of a point divides it. -/
   on_their_own_curve : ∀ (F : Type) [Field F] [DecidableEq F] (W : WeierstrassCurve.Affine F)
-    (P : W.Point), addOrderOf P ∣ Nat.card W.Point
+    [Finite W.Point] (P : W.Point), 0 < Nat.card W.Point ∧ addOrderOf P ∣ Nat.card W.Point
   /-- Step 9: independent points are circles that do not close. -/
   rank_is_open_circles : ∀ (A : Type) [AddCommGroup A] (r : ℕ) (v : Fin r → A),
     LinearIndependent ℤ v → ∀ i : Fin r, Birch9.Turns (v i)
@@ -85,6 +94,15 @@ structure TheCurveIsTheGap : Prop where
   /-- Step 5: read at 5, the closed point and the turning point have the same address. -/
   closed_and_turning_confused :
     ((294 : ZMod 5), (5040 : ZMod 5)) = ((-6 : ZMod 5), (0 : ZMod 5))
+  /-- Step 5: (−6, 0) is a point of y² = x³ − 36x; its height is 0: it closes in two steps. -/
+  closing_point_on_the_curve : (0 : ℤ) ^ 2 = (-6) ^ 3 - 36 * (-6)
+  /-- Step 5: (294, 5040) is a point of the same curve, and it has a height. -/
+  turning_point_on_the_curve : (5040 : ℤ) ^ 2 = 294 ^ 3 - 36 * 294 ∧ (5040 : ℤ) ≠ 0
+  /-- Step 20: two steps from (294, 5040) reach a point of abscissa (1201/140)², on the curve. -/
+  two_steps_on_the_curve : 1726556399 ^ 2 + 36 * 1201 ^ 2 * 140 ^ 4 = (1201 ^ 2) ^ 3
+  /-- Step 21: the square of the height 5040 is larger than 4 × 36³ (criterion of Lutz and
+      Nagell, cited): the point turns. -/
+  height_criterion : 0 < 4 * 36 ^ 3 ∧ 4 * 36 ^ 3 < 5040 ^ 2
   /-- Step 1: with the sign −1, the centre is a zero by the sign alone. -/
   zero_by_the_sign : ∀ Λ : ℂ → ℂ, (∀ s, Λ (2 - s) = -Λ s) → Λ 1 = 0
   /-- Step 1: with the sign +1, nothing is forced at the centre. -/
@@ -97,8 +115,9 @@ structure TheCurveIsTheGap : Prop where
   /-- Step 18: on the counts, one side gives the other. -/
   one_side_gives_the_other : ∀ p a N N' : ℤ, N = p + 1 - a → N' = p + 1 + a →
     N' = 2 * (p + 1) - N
-  /-- Step 7, on the curve: the mirror of the heights, y ↦ −1 − y, has no fixed address.
-      It is the link mirror of Yang-Mills (steps 26 and 30). -/
+  /-- Step 7, on the curve, in the writing y² + y = x³ + …: the mirror of the heights,
+      y ↦ −1 − y, has no fixed address. The same formula as the link mirror of Yang-Mills
+      (steps 26 and 30). In the writing y² = x³ + …, the mirror is y ↦ −y and fixes the height 0. -/
   link_mirror_no_fixed_address : ∀ y : ℤ, -1 - y ≠ y
 
 /-- The assembly: every field is a theorem already proved. -/
@@ -112,8 +131,9 @@ theorem the_curve_is_the_gap : TheCurveIsTheGap where
     intro A _ P n k hk hn
     exact Birch7.inverse_reads_backwards P n k hk hn
   on_their_own_curve := by
-    intro F _ _ W P
-    exact Birch7Curve.turn_divides_the_count_on_the_curve P
+    intro F _ _ W _ P
+    haveI : Nonempty W.Point := ⟨0⟩
+    exact ⟨Nat.card_pos, Birch7Curve.turn_divides_the_count_on_the_curve P⟩
   rank_is_open_circles := by
     intro A _ r v hv i
     exact Birch9.independent_circles_turn v hv i
@@ -127,6 +147,10 @@ theorem the_curve_is_the_gap : TheCurveIsTheGap where
     intro A G _ _ _ f P hP k t ht
     exact Birch11.same_label_turns_apart f P hP k t ht
   closed_and_turning_confused := Birch5.modulo_five_confuses
+  closing_point_on_the_curve := Birch5.closed_point
+  turning_point_on_the_curve := Birch5.turning_point
+  two_steps_on_the_curve := Birch20.double_is_on_the_curve
+  height_criterion := Birch21.criterion_of_the_height
   zero_by_the_sign := Birch1.forced_centre_zero
   plus_forces_nothing := Birch1.no_forced_zero_plus
   their_mirror_is_nine_minus := Birch5.mirror_is_nine_minus
