@@ -5,6 +5,7 @@ Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
 ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic).
 -/
 import Mathlib
+import Adresse
 
 /-!
 # The base 1-9, once and for all
@@ -26,8 +27,14 @@ never written as 0. Ten is not a base: 10 = 1 + 9 × 1, one closed turn and the 
 
 namespace Bastos.ARC.Base19
 
-/-- The address in the turn, from 1 to 9, the 9 kept as 9. -/
-def addr (n : ℕ) : ℕ := if n % 9 = 0 then 9 else n % 9
+/-- The address in the turn, from 1 to 9, the 9 kept as 9: found by subtraction alone
+    (`Adresse.lean`; no modulo since 6 December 2026). -/
+def addr (n : ℕ) : ℕ := Bastos.ARC.Adresse.address 9 n
+
+/-- n = 9 × turns + address, the address from 1 to 9. -/
+theorem addr_spec (n : ℕ) (hn : 0 < n) :
+    n = 9 * Bastos.ARC.Adresse.turns 9 n + addr n ∧ 1 ≤ addr n ∧ addr n ≤ 9 :=
+  ⟨Bastos.ARC.Adresse.helix 9 n, Bastos.ARC.Adresse.address_bounds 9 n (by omega) hn⟩
 
 /-- The value of a writing, lowest place first. -/
 def value : List ℕ → ℕ
@@ -42,10 +49,9 @@ def digits : ℕ → List ℕ
   | 0 => []
   | k + 1 => addr (k + 1) :: digits ((k + 1 - addr (k + 1)) / 9)
 decreasing_by
-  unfold addr; split_ifs <;> omega
+  have h := addr_spec (k + 1) (by omega); omega
 
-theorem addr_bounds (n : ℕ) : 1 ≤ addr n ∧ addr n ≤ 9 := by
-  unfold addr; split_ifs <;> omega
+theorem addr_bounds (n : ℕ) (hn : 0 < n) : 1 ≤ addr n ∧ addr n ≤ 9 := (addr_spec n hn).2
 
 /-- (a) The writing gives the number back. -/
 theorem value_digits (n : ℕ) : value (digits n) = n := by
@@ -54,9 +60,10 @@ theorem value_digits (n : ℕ) : value (digits n) = n := by
     cases n with
     | zero => simp [digits, value]
     | succ k =>
-      have hlt : (k + 1 - addr (k + 1)) / 9 < k + 1 := by unfold addr; split_ifs <;> omega
+      have hs := addr_spec (k + 1) (by omega)
+      have hlt : (k + 1 - addr (k + 1)) / 9 < k + 1 := by omega
       rw [digits, value, ih _ hlt]
-      unfold addr; split_ifs <;> omega
+      omega
 
 /-- (b) Every digit is between 1 and 9. -/
 theorem digits_valid (n : ℕ) : Valid (digits n) := by
@@ -65,11 +72,12 @@ theorem digits_valid (n : ℕ) : Valid (digits n) := by
     cases n with
     | zero => simp [digits, Valid]
     | succ k =>
-      have hlt : (k + 1 - addr (k + 1)) / 9 < k + 1 := by unfold addr; split_ifs <;> omega
+      have hs := addr_spec (k + 1) (by omega)
+      have hlt : (k + 1 - addr (k + 1)) / 9 < k + 1 := by omega
       rw [digits]
       intro d hd
       rcases List.mem_cons.mp hd with rfl | hd
-      · exact addr_bounds _
+      · exact addr_bounds _ (by omega)
       · exact ih _ hlt d hd
 
 /-- (b) No 0 is ever written. -/

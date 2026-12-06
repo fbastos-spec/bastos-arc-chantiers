@@ -5,6 +5,7 @@ Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
 ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic).
 -/
 import Mathlib
+import Adresse
 
 /-!
 # Birch and Swinnerton-Dyer, step 2 · The spiral of the octagon and its single centre
@@ -37,17 +38,17 @@ chemistry: Abegg 1904, Lewis 1916). Read under the axioms of Lean: the statement
 
 namespace Bastos.ARC.Birch2
 
-/-- The face on the octagon, with 8 kept as 8. -/
-def face (r : ℕ) : ℕ := if r % 8 = 0 then 8 else r % 8
+/-- The face on the octagon, with 8 kept as 8: the address on the circle of 8, found by
+    subtraction alone (`Adresse.lean`; no modulo since 6 December 2026). -/
+def face (r : ℕ) : ℕ := Bastos.ARC.Adresse.address 8 r
 
 /-- The number of completed turns before the face. -/
-def turns (r : ℕ) : ℕ := (r - face r) / 8
+def turns (r : ℕ) : ℕ := Bastos.ARC.Adresse.turns 8 r
 
 /-- (a) Existence: every positive r is 8 × turns + face, face from 1 to 8. -/
 theorem octagon_helix (r : ℕ) (hr : 0 < r) :
-    r = 8 * turns r + face r ∧ 1 ≤ face r ∧ face r ≤ 8 := by
-  unfold turns face
-  split_ifs with h <;> refine ⟨by omega, by omega, by omega⟩
+    r = 8 * turns r + face r ∧ 1 ≤ face r ∧ face r ≤ 8 :=
+  ⟨Bastos.ARC.Adresse.helix 8 r, Bastos.ARC.Adresse.address_bounds 8 r (by omega) hr⟩
 
 /-- (a) Uniqueness: two writings with faces from 1 to 8 are the same writing. -/
 theorem octagon_helix_unique (k f k' f' : ℕ) (hf : 1 ≤ f ∧ f ≤ 8) (hf' : 1 ≤ f' ∧ f' ≤ 8)
@@ -104,8 +105,8 @@ theorem first_triangle (a : ℕ) (h1 : 1 ≤ a) (h7 : a ≤ 7) :
     a ^ 2 + (a + 1) ^ 2 = (a + 2) ^ 2 ↔ a = 3 := by
   interval_cases a <;> decide
 
-/-- The digital root, with 9 kept as 9. -/
-def droot (n : ℕ) : ℕ := if n % 9 = 0 then 9 else n % 9
+/-- The digital root, with 9 kept as 9: the address on the circle of 9 (`Adresse.lean`). -/
+def droot (n : ℕ) : ℕ := Bastos.ARC.Adresse.address 9 n
 
 /-- (g) The first triangle: its perimeter is 12, of root 3; its area is 6; the perimeter is
     twice the area. -/

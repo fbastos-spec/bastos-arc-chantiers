@@ -5,6 +5,7 @@ Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
 ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic).
 -/
 import Mathlib
+import Adresse
 
 /-!
 # The measures of the Founding Figure
@@ -145,8 +146,8 @@ theorem full_turns : 6 * 60 = 360 ∧ 4 * 90 = 360 ∧ 3 * 120 = 360 := by norm_
 theorem angle_sum_on_axis (n : ℕ) : 3 ∣ 3 * (n - 2) ∧ 9 ∣ 180 * (n - 2) :=
   ⟨dvd_mul_right 3 _, Dvd.dvd.mul_right (by norm_num) _⟩
 
-/-- The digital root, with 9 kept as 9. -/
-def droot (n : ℕ) : ℕ := if n % 9 = 0 then 9 else n % 9
+/-- The digital root, with 9 kept as 9: the address on the circle of 9 (`Adresse.lean`). -/
+def droot (n : ℕ) : ℕ := Bastos.ARC.Adresse.address 9 n
 
 /-- (j) The closed forms turn on the axis; the 7 does not close in degrees; the nonagon's angles
     land on the pair of the centre, 4 and 5. -/
