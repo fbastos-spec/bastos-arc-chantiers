@@ -18,6 +18,8 @@ How their reduction works, written with the turns kept and without the modulo.
     the circle of 11 are 38 + 77 × K, and both turns are named: 5 + 11 × K and 3 + 7 × K.
 (c) `two_readings_still_throw_a_turn`: for every K, the two addresses of 38 + 77 × K are the
     same pair (3, 5). Two readings together throw the turn K of the circle of 77.
+(c') `one_and_thirty_six`: on the circles of 5 and of 7, 1 and 36 = 35 + 1 receive the same pair
+    of addresses (1, 1).
 (d) `the_lock_is_the_thrown_turn`: 65¹⁷ = 3233 × T + 2790, where the thrown turn T has 28
     digits (*Le gap n'a jamais existé*, 6.1).
 (e) `with_the_turn_the_return_is_one`: a number whose 17th power is 3233 × T + 2790 is 65 and
@@ -52,6 +54,12 @@ theorem two_readings_still_throw_a_turn (K : Nat) :
   constructor
   · rw [h.1]; exact address_of 7 (5 + 11 * K) 3 (by decide)
   · rw [h.2]; exact address_of 11 (3 + 7 * K) 5 (by decide)
+
+/-- (c') On the circles of 5 and of 7, the numbers 1 and 36 receive the same pair of addresses:
+the turn of 35 is thrown. -/
+theorem one_and_thirty_six :
+    address 5 1 = 1 ∧ address 7 1 = 1 ∧ address 5 36 = 1 ∧ address 7 36 = 1 ∧ 36 = 35 * 1 + 1 := by
+  decide
 
 /-- The turn thrown by the lock: 28 digits. -/
 def T : Nat := 2041368261935227977399887995
@@ -88,6 +96,7 @@ theorem selmer_on_each_circle :
 end Bastos.ARC.Birch22
 
 #print axioms Bastos.ARC.Birch22.two_readings_still_throw_a_turn
+#print axioms Bastos.ARC.Birch22.one_and_thirty_six
 #print axioms Bastos.ARC.Birch22.the_lock_is_the_thrown_turn
 #print axioms Bastos.ARC.Birch22.with_the_turn_the_return_is_one
 #print axioms Bastos.ARC.Birch22.without_the_turn_the_address_is_shared
