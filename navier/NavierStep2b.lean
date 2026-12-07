@@ -1,17 +1,29 @@
-import Adresse
+/-
+Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
+Authors: Filipe Bastos
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic).
+-/
+import NavierStep2
+
+/-!
+# Navier–Stokes, step 2b · The peak passes any height; the grain caps it
+
+Step 2 reads the division: a finite quantity shared among `bⁿ` cells reaches nothing per cell.
+This step reads the dual gesture, the one that makes their spike: a finite quantity `E` held in a
+width `1/bⁿ` has a local amplitude that grows like `E·bⁿ`. These are arithmetic statements on `ℕ`;
+they carry the corpus reading, they do not formalise fluid dynamics. No Mathlib.
+
+(a) `the_peak_passes_any_height`: with no floor, `E·bⁿ` exceeds any threshold `M`.
+(b) `the_grain_caps_the_peak`: once a grain forbids subdividing past a rank `nmax`, the amplitude
+    stays bounded by `E·b^nmax`.
+-/
+
 namespace Bastos.ARC.Navier2b
 
-theorem lt_pow (b : Nat) (hb : 2 ≤ b) : ∀ n, n < b ^ n := by
-  intro n
-  induction n with
-  | zero => simp
-  | succ k ih =>
-    have hsucc : b ^ (k + 1) = b ^ k * b := Nat.pow_succ b k
-    have hmul : 2 * b ^ k ≤ b ^ k * b := by
-      rw [Nat.mul_comm (b ^ k) b]
-      exact Nat.mul_le_mul hb (Nat.le_refl (b ^ k))
-    omega
+open Bastos.ARC.Navier2
 
+/-- (a) With no floor, the local peak passes any height. -/
 theorem the_peak_passes_any_height (E b : Nat) (hE : 0 < E) (hb : 2 ≤ b) (M : Nat) :
     ∃ n, M < E * b ^ n := by
   have h := lt_pow b hb (M + 1)
@@ -22,6 +34,7 @@ theorem the_peak_passes_any_height (E b : Nat) (hE : 0 < E) (hb : 2 ≤ b) (M : 
     simpa using this
   omega
 
+/-- (b) A grain caps the peak. -/
 theorem the_grain_caps_the_peak (E b nmax n : Nat) (hb : 1 ≤ b) (hn : n ≤ nmax) :
     E * b ^ n ≤ E * b ^ nmax := by
   have hpow : b ^ n ≤ b ^ nmax := Nat.pow_le_pow_right hb hn
@@ -29,3 +42,5 @@ theorem the_grain_caps_the_peak (E b nmax n : Nat) (hb : 1 ≤ b) (hn : n ≤ nm
 
 #print axioms the_peak_passes_any_height
 #print axioms the_grain_caps_the_peak
+
+end Bastos.ARC.Navier2b
