@@ -17,6 +17,8 @@ they carry the corpus reading, they do not formalise fluid dynamics. No Mathlib.
 (a) `the_peak_passes_any_height`: with no floor, `E·bⁿ` exceeds any threshold `M`.
 (b) `the_grain_caps_the_peak`: once a grain forbids subdividing past a rank `nmax`, the amplitude
     stays bounded by `E·b^nmax`.
+(c) `the_peak_creates_nothing`: amplitude times width gives back `E`. The peak is only the
+    counterpart of a width with no floor.
 -/
 
 namespace Bastos.ARC.Navier2b
@@ -40,7 +42,12 @@ theorem the_grain_caps_the_peak (E b nmax n : Nat) (hb : 1 ≤ b) (hn : n ≤ nm
   have hpow : b ^ n ≤ b ^ nmax := Nat.pow_le_pow_right hb hn
   exact Nat.mul_le_mul (Nat.le_refl E) hpow
 
+/-- (c) The peak creates nothing: the amplitude `E·bⁿ` over the width factor `bⁿ` is `E`. -/
+theorem the_peak_creates_nothing (E b n : Nat) (hb : 0 < b) : E * b ^ n / b ^ n = E :=
+  Nat.mul_div_cancel E (Nat.pow_pos hb)
+
 #print axioms the_peak_passes_any_height
 #print axioms the_grain_caps_the_peak
+#print axioms the_peak_creates_nothing
 
 end Bastos.ARC.Navier2b

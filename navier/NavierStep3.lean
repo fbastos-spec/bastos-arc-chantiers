@@ -9,7 +9,7 @@ import Adresse
 /-!
 # Navier–Stokes, step 3 · The movement does not divide; it compresses and expresses
 
-The movement of the one fluid is not a fragmentation. It compresses, it expresses, and nothing is
+The movement of a fluid is not a fragmentation. It compresses, it expresses, and nothing is
 lost in the passage. This step reads that round trip on the integers, with no Mathlib. These are
 arithmetic statements; they carry the corpus reading, they do not formalise fluid dynamics.
 
@@ -19,6 +19,8 @@ arithmetic statements; they carry the corpus reading, they do not formalise flui
     stored movement is lost.
 (c) `the_stored_is_recovered_entire`: the round trip equals the start. The energy was recorded the
     whole time, and it comes out whole through the neck.
+(d) `two_columns`: what leaves one column and what stays in it make the total. The continuum has
+    one column; the grain keeps the other.
 -/
 
 namespace Bastos.ARC.Navier3
@@ -36,8 +38,13 @@ theorem the_stored_is_recovered_entire (k b : Nat) (hb : 0 < b) :
     (k * b / b) * b = k * b := by
   rw [express_undoes_compress k b hb]
 
+/-- (d) Two columns: what leaves the first and what stays in it make the total. -/
+theorem two_columns (E d : Nat) (h : d ≤ E) : (E - d) + d = E :=
+  Nat.sub_add_cancel h
+
 #print axioms express_undoes_compress
 #print axioms nothing_lost_in_compression
 #print axioms the_stored_is_recovered_entire
+#print axioms two_columns
 
 end Bastos.ARC.Navier3
