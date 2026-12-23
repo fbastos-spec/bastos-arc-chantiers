@@ -6,39 +6,39 @@ ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic).
 -/
 
 /-
-P contre NP, étape 1 (20 décembre 2026) : la racine a deux faces.
-Un cercle de 16 pas. Mettre au carré, c'est doubler l'adresse (la paire marche deux pas quand
-la position en marche un : La Figure fondamentale, 4.7 quinquies). Les tours sont gardés :
-un nombre est (tours, adresse), 16 × tours + adresse.
-Lean seul, sans Mathlib, sans tactique de décision par l'absurde. Aucun énoncé sur le coût d'un calcul n'est fait ici.
+P vs NP, step 1 (20 December 2026): a root has two faces.
+A circle of 16 steps. Squaring is doubling the address (the pair walks two steps when
+the position walks one: The Fundamental Figure, 4.7 quinquies). The turns are kept:
+a number is (turns, address), 16 × turns + address.
+Lean alone, no Mathlib, no tactic of proof by contradiction. No statement on the cost of a computation is made here.
 -/
 namespace Bastos.ARC.Pnp1
 
-/-- (a) Monter est un seul geste, et il ne confond rien tant que les tours sont gardés. -/
+/-- (a) Climbing is a single gesture, and it confuses nothing as long as the turns are kept. -/
 theorem doubling_keeps_everything (a b : Nat) (h : 2 * a = 2 * b) : a = b :=
   Nat.eq_of_mul_eq_mul_left (by decide) h
 
-/-- (b) Une position et son opposée (huit pas plus loin) ont le même carré, à un tour près :
-    la racine a deux faces, et c'est le tour qui les distingue. -/
+/-- (b) A position and its opposite (eight steps further) have the same square, up to one turn:
+    a root has two faces, and it is the turn that tells them apart. -/
 theorem a_root_has_two_faces (k : Nat) : 2 * (k + 8) = 2 * k + 16 * 1 := by
   rw [Nat.mul_add]
 
-/-- (c) 1/16 et 9/16 sont opposés ; leurs carrés, 1/8 et 9/8, sont la même direction à un tour d'écart. -/
+/-- (c) 1/16 and 9/16 are opposite; their squares, 1/8 and 9/8, are the same direction one turn apart. -/
 theorem one_eighth_and_nine_eighths_again : 9 = 1 + 8 ∧ 2 * 9 = 2 * 1 + 16 ∧ 2 * 1 = 2 := by decide
 
-/-- (d) Après n montées, 2^n positions ont la même adresse : elles ne diffèrent que par les tours.
-    Pour tout pas c et tout j, la position k + j × c monte sur celle de k, plus j fois (2^n × c). -/
+/-- (d) After n climbs, 2^n positions have the same address: they differ only by the turns.
+    For every step c and every j, the position k + j × c climbs onto that of k, plus j times (2^n × c). -/
 theorem after_n_squarings (n k j c : Nat) :
     2 ^ n * (k + j * c) = 2 ^ n * k + j * (2 ^ n * c) := by
   rw [Nat.mul_add, Nat.mul_left_comm]
 
-/-- (e) Les bits sortis par le pli sont l'écriture du compte des tours (Volume 5, [8.4]).
-    Les adresses vont de 1 à 16 ; 16 est la clôture et reste 16, jamais 0.
-    Si 2^n × x = 16 × w + r avec r de 1 à 16, doubler donne 16 × (2w) + 2r tant que 2r
-    ne dépasse pas la clôture, et 16 × (2w + 1) + (2r − 16) dès qu'il la dépasse.
-    Dans les deux cas la nouvelle adresse est encore de 1 à 16.
-    (Correction du 20 décembre 2026 : la première écriture inscrivait un tour dès l'égalité
-    et une adresse nulle. Règle première du corpus : jamais de 0.) -/
+/-- (e) The bits put out by the fold are the writing of the count of turns (Volume 5, [8.4]).
+    Addresses run from 1 to 16; 16 is the closure and stays 16, never 0.
+    If 2^n × x = 16 × w + r with r from 1 to 16, doubling gives 16 × (2w) + 2r as long as 2r
+    does not exceed the closure, and 16 × (2w + 1) + (2r − 16) as soon as it does.
+    In both cases the new address is again from 1 to 16.
+    (Correction of 20 December 2026: the first writing recorded a turn at equality already
+    and a zero address. First rule of the corpus: never 0.) -/
 theorem the_bits_are_the_turns (w r : Nat) (h1 : 1 ≤ r) (h16 : r ≤ 16) :
     (2 * r ≤ 16 ∧ 1 ≤ 2 * r ∧ 2 * (16 * w + r) = 16 * (2 * w) + 2 * r) ∨
     (16 < 2 * r ∧ 1 ≤ 2 * r - 16 ∧ 2 * r - 16 ≤ 16 ∧
@@ -53,11 +53,11 @@ theorem the_bits_are_the_turns (w r : Nat) (h1 : 1 ≤ r) (h16 : r ≤ 16) :
     · rw [Nat.mul_add 2, Nat.mul_left_comm, Nat.mul_add 16, Nat.mul_one, Nat.add_assoc,
         Nat.add_sub_of_le (Nat.le_of_lt h)]
 
-/-- (e bis) À la clôture même : le double de 8 est 16, et 16 reste 16. Aucun tour ne s'écrit. -/
+/-- (e bis) At the closure itself: the double of 8 is 16, and 16 stays 16. No turn is written. -/
 theorem the_closure_stays_the_closure (w : Nat) : 2 * (16 * w + 8) = 16 * (2 * w) + 16 := by
   rw [Nat.mul_add, Nat.mul_left_comm]
 
-/-- (f) Avec le compte des tours en main, la descente est un seul geste et n'a qu'une réponse. -/
+/-- (f) With the count of turns in hand, the way down is a single gesture and has one answer. -/
 theorem with_the_turns_the_way_back_is_unique (n x y : Nat) (h : 2 ^ n * x = 2 ^ n * y) : x = y :=
   Nat.eq_of_mul_eq_mul_left (Nat.pow_pos (by decide)) h
 
