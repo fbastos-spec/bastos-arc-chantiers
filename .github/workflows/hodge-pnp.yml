@@ -1,0 +1,23 @@
+name: Hodge and P vs NP (Lean alone)
+
+on:
+  push:
+    paths:
+      - "hodge/**"
+      - "pnp/**"
+      - "verifier_hodge_pnp.py"
+      - ".github/workflows/hodge-pnp.yml"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Lean 4.32.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.32.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the fifteen files and check the axioms
+        run: python3 verifier_hodge_pnp.py
