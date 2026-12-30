@@ -47,7 +47,14 @@ theorem the_centre_is_a_half :
     2 * diag9.foldl (· + ·) 0 = 8 * 63 ∧ 2 * diag7.foldl (· + ·) 0 = 8 * 63 ∧
     9 * 7 = 63 ∧ 7 * 9 = 63 := by decide
 
+/-- Chaque diagonale fois la moitié de l'autre, compté en doubles : 7 × 9 = 9 × 7 = 2 × 31,5.
+    11 / 3,5 = 22/7 et 11 / 4,5 = 22/9, écrits sans fraction : 11 × 2 × 7 = 22 × 7, 11 × 2 × 9 = 22 × 9. -/
+theorem each_diagonal_by_half_the_other :
+    7 * 9 = 63 ∧ 9 * 7 = 63 ∧ 2 * (cell 3 3 + cell 4 4) = 2 * 63 ∧
+    11 * 2 * 7 = 22 * 7 ∧ 11 * 2 * 9 = 22 * 9 := by decide
+
 #print axioms the_centre_is_a_half
+#print axioms each_diagonal_by_half_the_other
 #print axioms the_diagonal_of_nine
 #print axioms the_diagonal_of_seven
 #print axioms the_diameters_of_sixty_three
