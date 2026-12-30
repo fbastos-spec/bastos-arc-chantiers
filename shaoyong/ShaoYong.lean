@@ -40,6 +40,14 @@ theorem the_diameters_of_sixty_three :
       flip 6 (circ.getD i 0) == circ.getD ((i + 32) % 64) 0) = true ∧
     63 = 9 * 7 ∧ dr 63 = 9 := by decide
 
+/-- Le centre, compté en doubles pour rester dans les entiers : 2 × 31,5 = 63. -/
+theorem the_centre_is_a_half :
+    [cell 3 3, cell 3 4, cell 4 3, cell 4 4] = [36, 35, 28, 27] ∧
+    cell 3 3 + cell 4 4 = 63 ∧ cell 3 4 + cell 4 3 = 63 ∧
+    2 * diag9.foldl (· + ·) 0 = 8 * 63 ∧ 2 * diag7.foldl (· + ·) 0 = 8 * 63 ∧
+    9 * 7 = 63 ∧ 7 * 9 = 63 := by decide
+
+#print axioms the_centre_is_a_half
 #print axioms the_diagonal_of_nine
 #print axioms the_diagonal_of_seven
 #print axioms the_diameters_of_sixty_three
