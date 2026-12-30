@@ -3,7 +3,7 @@ Allowed: none, or propext, Quot.sound, Classical.choice; never sorryAx.
 For P vs NP, Classical.choice (the axiom behind proof by contradiction) is refused too."""
 import glob, re, subprocess, sys
 bad = False
-for d, refuse in (("hodge", {"sorryAx"}), ("pnp", {"sorryAx", "Classical.choice"})):
+for d, refuse in (("hodge", {"sorryAx"}), ("pnp", {"sorryAx", "Classical.choice"}), ("le8et9", {"sorryAx"})):
     for f in sorted(glob.glob(d + "/*.lean")):
         r = subprocess.run(["lean", f], capture_output=True, text=True)
         out = r.stdout + r.stderr

@@ -5,6 +5,7 @@ on:
     paths:
       - "hodge/**"
       - "pnp/**"
+      - "le8et9/**"
       - "verifier_hodge_pnp.py"
       - ".github/workflows/hodge-pnp.yml"
   workflow_dispatch:
