@@ -1,6 +1,6 @@
 /-
   Le carré dans le cercle de Shao Yong — Filipe Bastos, corpus ARC, CC BY 4.0
-  Lean 4, sans Mathlib, sans sorry, sans axiome attendu. Tout par `decide`.
+  Lean 4, sans Mathlib, sans sorry, sans axiome autre que propext. Tout par `decide`.
   Un hexagramme est lu 8 × (trigramme du haut) + (trigramme du bas), de 0 à 63.
 -/
 namespace Bastos.ARC.ShaoYong
