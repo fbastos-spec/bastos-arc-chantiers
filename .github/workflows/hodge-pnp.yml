@@ -8,6 +8,7 @@ on:
       - "le8et9/**"
       - "shaoyong/**"
       - "pgcd/**"
+      - "langlands/**"
       - "verifier_hodge_pnp.py"
       - ".github/workflows/hodge-pnp.yml"
   workflow_dispatch:
