@@ -1,6 +1,28 @@
-# Bastos.ARC · Riemann
+# Bastos.ARC · Lean
 
 **Filipe Bastos** · ARC, Architecture of Relational Coherence · **[bastosfilipe.com](https://bastosfilipe.com)** · ORCID [0009-0003-6671-1323](https://orcid.org/0009-0003-6671-1323) · CC BY 4.0
+
+Lean 4 chantiers of the ARC corpus. Every number is read as n = 9 × turns + address, the 9 kept as closure, never written 0. Every push is checked; no `sorry`; only `propext`, `Classical.choice` and `Quot.sound`.
+
+| Folder | Subject | Lean |
+|:--|:--|:--|
+| `langlands/` | Langlands reciprocity, lower floors, without modulo, curves or continuation | Lean alone |
+| `riemann/` | Riemann: the continuation is the gap | Mathlib (and Lean alone for step 52) |
+| `hodge/`, `pnp/` | Hodge, P vs NP | Lean alone |
+| `navier/`, `le8et9/`, `shaoyong/`, `pgcd/` | Navier-Stokes, the 8 and the 9, Shao Yong, the greatest common measure | Lean alone |
+| `birch/`, `figure/` | Birch and Swinnerton-Dyer, the fundamental figure | Mathlib |
+
+## Langlands (`langlands/`)
+
+Three files in Lean alone, no Mathlib, compiled on 1 January 2027. They read the lower floors of the reciprocity claimed by the anonymous repository `constantterm/gln` (29 December 2026) through the pairs of inversion (1, 8), (2, 7), (3, 6), (4, 5) around the empty centre 4.5.
+
+- **`LaCascadeDeuxCarres.lean`** · Every number is the sum of its 1–9 cascade plus a packet of eights, so the cascade decides the two squares. Pascal's row 1 2 1 turns the prime 4² + 11² = 137 into the point count 4² + 12² = 160 of their curve y² = x³ − x: their gap is 2 × 11, their point at infinity is the last 1. Their Ramanujan bound on this curve is a side of the square.
+- **`LeNonagone.lean`** · The three roots of x³ − 3x + 1 are the three pairs (1, 8), (2, 7), (4, 5); doubling turns from pair to pair, (x² − 2)³ − 3(x² − 2) + 1 = (x³ − 3x − 1)(x³ − 3x + 1), so three roots or none.
+- **`LaCourbeDeOnze.lean`** · On Wiles's curve y² + y = x³ − x², the solutions go by pairs (y, −1 − y) around the empty centre −1/2; their gap is the number of empty places minus the places that carry a pair, and the point count is always five times an integer.
+
+---
+
+## Riemann (`riemann/`)
 
 Lean 4 proofs on the Riemann zeta function read through the period-6 structure of the integers.
 
